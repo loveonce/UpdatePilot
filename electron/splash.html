@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UpdatePilot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-app-region: drag;
+    }
+
+    .splash-container {
+      width: 560px;
+      height: 360px;
+      background: radial-gradient(ellipse 70% 60% at 50% 35%, rgba(13, 38, 58, 0.95) 0%, rgba(6, 13, 23, 0.98) 75%);
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      border-radius: 20px;
+      box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(45, 212, 191, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 32px 22px 32px;
+      backdrop-filter: blur(24px);
+    }
+
+    /* Ambient Laser Scanline Effect */
+    .splash-container::before {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 0%, rgba(45, 212, 191, 0.08) 50%, transparent 100%);
+      animation: laser-sweep 3.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes laser-sweep {
+      0% { top: -100%; }
+      50%, 100% { top: 100%; }
+    }
+
+    /* Subtle Cyberpunk Grid Floor */
+    .cyber-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at 50% 40%, black 40%, transparent 80%);
+      pointer-events: none;
+    }
+
+    /* Floating Particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: #2dd4bf;
+      pointer-events: none;
+      opacity: 0.6;
+      animation: float-particle 4s infinite ease-in-out;
+    }
+    .p1 { width: 4px; height: 4px; top: 40px; left: 80px; animation-delay: 0s; }
+    .p2 { width: 3px; height: 3px; top: 180px; left: 45px; animation-delay: 1.2s; background: #38bdf8; }
+    .p3 { width: 5px; height: 5px; top: 60px; right: 90px; animation-delay: 0.7s; }
+    .p4 { width: 3px; height: 3px; top: 200px; right: 55px; animation-delay: 2.1s; background: #38bdf8; }
+    .p5 { width: 4px; height: 4px; bottom: 80px; left: 140px; animation-delay: 1.5s; }
+
+    @keyframes float-particle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+      50% { transform: translateY(-8px) scale(1.3); opacity: 0.85; }
+    }
+
+    /* Animated Logo & Radar Wings */
+    .logo-hero-wrap {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    /* Concentric Radar Rings */
+    .radar-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .radar-ring-outer {
+      inset: -14px;
+      border: 1.5px dashed rgba(45, 212, 191, 0.4);
+      animation: spin-cw 8s linear infinite;
+    }
+
+    .radar-ring-mid {
+      inset: -6px;
+      border: 1px dotted rgba(56, 189, 248, 0.5);
+      animation: spin-ccw 5s linear infinite;
+    }
+
+    .radar-pulse-wave {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(45, 212, 191, 0.6);
+      animation: pulse-out 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes spin-cw {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-ccw {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes pulse-out {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .logo-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #164e63 0%, #082f49 55%, #051a2e 100%);
+      border: 2px solid #2dd4bf;
+      box-shadow: 
+        0 0 24px rgba(45, 212, 191, 0.65),
+        inset 0 0 14px rgba(45, 212, 191, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .logo-svg {
+      width: 40px;
+      height: 40px;
+      animation: logo-spin 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.8));
+    }
+
+    @keyframes logo-spin {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Title & Branding */
+    .branding-box {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .app-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #ffffff 15%, #2dd4bf 65%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(45, 212, 191, 0.45);
+      margin-bottom: 2px;
+    }
+
+    .app-tagline {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: rgba(45, 212, 191, 0.85);
+      text-transform: uppercase;
+    }
+
+    /* Progress & Status */
+    .progress-section {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #2dd4bf,
+        #2dd4bf 10px,
+        #06b6d4 10px,
+        #06b6d4 20px
+      );
+      background-size: 28px 28px;
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.9);
+      animation: 
+        bar-fill 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+        stripes-scroll 0.8s linear infinite;
+    }
+
+    @keyframes bar-fill {
+      0% { width: 5%; }
+      30% { width: 42%; }
+      65% { width: 75%; }
+      90% { width: 94%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes stripes-scroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 28px 0; }
+    }
+
+    .status-text-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 7px;
+      font-size: 11px;
+    }
+
+    .status-msg {
+      color: #94a3b8;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: all 0.3s ease;
+    }
+
+    .status-spinner {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #2dd4bf;
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #2dd4bf;
+      animation: pulse-dot 1s infinite alternate;
+    }
+
+    @keyframes pulse-dot {
+      0% { opacity: 0.4; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .status-version {
+      color: rgba(45, 212, 191, 0.7);
+      font-family: monospace;
+      font-weight: 600;
+      font-size: 10.5px;
+    }
+
+    /* Footer / Copyright Section */
+    .splash-footer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 6px;
+    }
+
+    .copyright-main {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .copyright-author {
+      color: #2dd4bf;
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(45, 212, 191, 0.4);
+    }
+
+    .copyright-sub {
+      font-size: 10px;
+      color: #64748b;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="splash-container">
+    <div class="cyber-grid"></div>
+
+    <!-- Floating Sparkles -->
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+
+    <!-- Center Hero Rotating Radar Logo -->
+    <div class="logo-hero-wrap">
+      <div class="radar-pulse-wave"></div>
+      <div class="radar-ring radar-ring-outer"></div>
+      <div class="radar-ring radar-ring-mid"></div>
+      <div class="logo-circle">
+        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Branding -->
+    <div class="branding-box">
+      <h1 class="app-title">UpdatePilot</h1>
+      <p class="app-tagline">SYSTEM UPDATE &amp; MAINTENANCE ENGINE</p>
+    </div>
+
+    <!-- Animated Progress Bar & Cycling Status -->
+    <div class="progress-section">
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="status-text-row">
+        <div class="status-msg">
+          <span class="status-spinner"></span>
+          <span id="status-label">Initializing diagnostic engine...</span>
+        </div>
+        <span class="status-version">v0.1.0</span>
+      </div>
+    </div>
+
+    <!-- Copyright Attribution -->
+    <footer class="splash-footer">
+      <div class="copyright-main">
+        <span>Design and Develop by</span>
+        <span class="copyright-author">Love Malhotra</span>
+      </div>
+      <div class="copyright-sub">
+        © 2026 Love Malhotra. All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const messages = [
+      'Initializing diagnostic engine...',
+      'Verifying system integrity & drivers...',
+      'Connecting to Windows Update subsystems...',
+      'Ready — Launching Workspace...'
+    ];
+    let idx = 0;
+    const label = document.getElementById('status-label');
+    const interval = setInterval(() => {
+      idx++;
+      if (idx < messages.length && label) {
+        label.textContent = messages[idx];
+      } else {
+        clearInterval(interval);
+      }
+    }, 550);
+  </script>
+</body>
+</html>

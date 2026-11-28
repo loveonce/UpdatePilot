@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UpdatePilot - Scan Completed</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .toast-container {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse 90% 75% at 50% 15%, rgba(13, 38, 58, 0.97) 0%, rgba(6, 13, 23, 0.99) 85%);
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      border-radius: 16px;
+      box-shadow: 
+        0 16px 48px rgba(0, 0, 0, 0.85),
+        0 0 28px rgba(45, 212, 191, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      padding: 14px 16px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(24px);
+      animation: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header */
+    .toast-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .toast-check-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(45, 212, 191, 0.15);
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      color: #2dd4bf;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.35);
+      flex-shrink: 0;
+    }
+
+    .toast-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .toast-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .toast-badge {
+      background: rgba(45, 212, 191, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #2dd4bf;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+
+    .toast-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    .toast-close-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toast-close-btn:hover {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #ffffff;
+    }
+
+    /* Section Label */
+    .toast-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin: 6px 0 3px 0;
+    }
+
+    /* Items List */
+    .toast-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .toast-item-row {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .toast-item-row:hover {
+      background: rgba(45, 212, 191, 0.06);
+      border-color: rgba(45, 212, 191, 0.3);
+    }
+
+    .toast-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .toast-item-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: rgba(45, 212, 191, 0.12);
+      color: #2dd4bf;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toast-item-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .toast-item-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-item-details {
+      font-size: 9.5px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-item-ver {
+      font-size: 10px;
+      font-weight: 600;
+      color: #2dd4bf;
+      background: rgba(45, 212, 191, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* View More Button */
+    .toast-view-more-btn {
+      width: 100%;
+      height: 35px;
+      background: linear-gradient(135deg, #0d9488 0%, #2dd4bf 100%);
+      color: #03141a;
+      border: none;
+      border-radius: 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-view-more-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(45, 212, 191, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .toast-view-more-btn:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-container" id="toastContainer">
+    <!-- Header -->
+    <div class="toast-header">
+      <div class="toast-header-left">
+        <div class="toast-check-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="toast-title-wrap">
+          <div class="toast-title-row">
+            <span class="toast-title">Scan Completed</span>
+            <span class="toast-badge" id="toastBadge">Updates</span>
+          </div>
+          <span class="toast-sub">Updates available for your PC</span>
+        </div>
+      </div>
+      <button class="toast-close-btn" id="toastCloseBtn" title="Dismiss">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Section Label -->
+    <div class="toast-section-label" id="toastSectionLabel">OUTDATED DRIVERS</div>
+
+    <!-- Item List -->
+    <div class="toast-item-list" id="toastItemList">
+      <!-- Populated via script -->
+    </div>
+
+    <!-- Bottom Button -->
+    <button class="toast-view-more-btn" id="toastViewMoreBtn" type="button">
+      <span>View More</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawData = params.get('data');
+      let payload = {
+        updatesCount: 12,
+        driverCount: 2,
+        sampleDrivers: [
+          { name: 'Intel Wi-Fi 6E AX211 Adapter', details: 'Device driver - Network', availableVersion: '23.60.0.1' },
+          { name: 'Realtek High Definition Audio', details: 'Device driver - Audio', availableVersion: '6.0.9621.1' }
+        ],
+        sampleUpdates: []
+      };
+
+      if (rawData) {
+        try {
+          payload = JSON.parse(decodeURIComponent(rawData));
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      // Update badge count
+      const totalCount = payload.updatesCount || 0;
+      document.getElementById('toastBadge').textContent = totalCount === 1 ? '1 Update' : `${totalCount} Updates`;
+
+      // Determine items to display (prefer drivers if any exist, else software updates)
+      const hasDrivers = payload.sampleDrivers && payload.sampleDrivers.length > 0;
+      const displayItems = hasDrivers ? payload.sampleDrivers.slice(0, 2) : (payload.sampleUpdates || []).slice(0, 2);
+      const targetTab = hasDrivers ? 'drivers' : 'all';
+
+      // Section label
+      document.getElementById('toastSectionLabel').textContent = hasDrivers 
+        ? `DEVICE DRIVERS (${payload.driverCount || displayItems.length})` 
+        : `AVAILABLE UPDATES (${totalCount})`;
+
+      // Render items
+      const listContainer = document.getElementById('toastItemList');
+      listContainer.innerHTML = '';
+
+      displayItems.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'toast-item-row';
+        row.innerHTML = `
+          <div class="toast-item-left">
+            <div class="toast-item-icon">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+              </svg>
+            </div>
+            <div class="toast-item-info">
+              <span class="toast-item-name" title="${item.name}">${item.name}</span>
+              <span class="toast-item-details">${item.details || 'System component'}</span>
+            </div>
+          </div>
+          <span class="toast-item-ver">${item.availableVersion || 'Update'}</span>
+        `;
+        listContainer.appendChild(row);
+      });
+
+      // Actions
+      document.getElementById('toastCloseBtn').addEventListener('click', () => {
+        if (window.toastBridge) {
+          window.toastBridge.close();
+        } else {
+          window.close();
+        }
+      });
+
+      document.getElementById('toastViewMoreBtn').addEventListener('click', () => {
+        if (window.toastBridge) {
+          window.toastBridge.viewMore(targetTab);
+        } else {
+          window.close();
+        }
+      });
+
+      // Clicking anywhere on the card (except close button) also navigates
+      document.getElementById('toastContainer').addEventListener('click', (e) => {
+        if (e.target.closest('#toastCloseBtn')) return;
+        if (window.toastBridge) {
+          window.toastBridge.viewMore(targetTab);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

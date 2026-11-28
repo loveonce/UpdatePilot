@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Special Offer - UpdatePilot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .promo-toast-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse 90% 85% at 85% 20%, rgba(245, 158, 11, 0.15) 0%, rgba(13, 24, 43, 0.98) 60%, rgba(6, 12, 22, 0.99) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      box-shadow: 
+        0 16px 40px rgba(0, 0, 0, 0.85),
+        0 0 22px rgba(245, 158, 11, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+      animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Ambient Gold Glow Orb in Top Right */
+    .glow-orb {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+      filter: blur(14px);
+    }
+
+    /* Header */
+    .header-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .title-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+    }
+
+    .discount-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .close-btn {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Message Body */
+    .body-text {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #94a3b8;
+      margin: 8px 0 12px 0;
+    }
+
+    /* Bottom Actions Row */
+    .actions-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .claim-btn {
+      height: 32px;
+      padding: 0 16px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border: none;
+      border-radius: 6px;
+      color: #070d18;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .claim-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.5);
+    }
+
+    .claim-btn:active {
+      transform: translateY(1px);
+    }
+
+    .maybe-later-btn {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color 0.15s ease;
+    }
+
+    .maybe-later-btn:hover {
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="promo-toast-card" id="promoCard">
+    <div class="glow-orb"></div>
+
+    <!-- Header -->
+    <div class="header-row">
+      <div class="header-left">
+        <div class="icon-badge">
+          <!-- Crown SVG -->
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.269a4 4 0 0 1-3.83 2.943H8.683a4 4 0 0 1-3.83-2.943L2.019 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/>
+            <path d="M5 21h14"/>
+          </svg>
+        </div>
+        <div class="title-row">
+          <span class="title-text" id="promoTitle">Special Discount Available</span>
+          <span class="discount-pill" id="promoTag">
+            <!-- Flame SVG -->
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+            </svg>
+            <span id="discountTagText">70% OFF</span>
+          </span>
+        </div>
+      </div>
+
+      <button class="close-btn" id="promoCloseBtn" title="Dismiss" type="button">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Description -->
+    <div class="body-text" id="promoDesc">
+      Save 70% today on Lifetime PRO License with VIP CDN downloads.
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-row">
+      <button class="claim-btn" id="claimBtn" type="button">
+        <span>Claim Offer</span>
+        <!-- Arrow Right SVG -->
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+      <button class="maybe-later-btn" id="laterBtn" type="button">
+        Maybe Later
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawData = params.get('data');
+      let payload = {};
+
+      if (rawData) {
+        try {
+          payload = JSON.parse(decodeURIComponent(rawData));
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      if (payload.title) {
+        document.getElementById('promoTitle').textContent = payload.title;
+      }
+      if (payload.discountTag) {
+        document.getElementById('discountTagText').textContent = payload.discountTag;
+      }
+      if (payload.message) {
+        document.getElementById('promoDesc').textContent = payload.message;
+      }
+
+      document.getElementById('claimBtn').addEventListener('click', () => {
+        if (window.promoBridge?.claimOffer) {
+          window.promoBridge.claimOffer();
+        }
+      });
+
+      document.getElementById('laterBtn').addEventListener('click', () => {
+        if (window.promoBridge?.maybeLater) {
+          window.promoBridge.maybeLater();
+        }
+      });
+
+      document.getElementById('promoCloseBtn').addEventListener('click', () => {
+        if (window.promoBridge?.close) {
+          window.promoBridge.close();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
