@@ -1,0 +1,90 @@
+C:\Users\admin\AppData\Roaming\UpdatePilot\backup
+C:\Users\admin\AppData\Roaming\UpdatePilot\blob_storage
+C:\Users\admin\AppData\Roaming\UpdatePilot\Cache
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnGraphiteCache
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnWebGPUCache
+C:\Users\admin\AppData\Roaming\UpdatePilot\declarative_performance_observer.db
+C:\Users\admin\AppData\Roaming\UpdatePilot\declarative_performance_observer.db-journal
+C:\Users\admin\AppData\Roaming\UpdatePilot\DIPS
+C:\Users\admin\AppData\Roaming\UpdatePilot\DIPS-wal
+C:\Users\admin\AppData\Roaming\UpdatePilot\download
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUCache
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUPersistentCache
+C:\Users\admin\AppData\Roaming\UpdatePilot\GrShaderCache
+C:\Users\admin\AppData\Roaming\UpdatePilot\last-scan.json
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local State
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local Storage
+C:\Users\admin\AppData\Roaming\UpdatePilot\lockfile
+C:\Users\admin\AppData\Roaming\UpdatePilot\Network
+C:\Users\admin\AppData\Roaming\UpdatePilot\Preferences
+C:\Users\admin\AppData\Roaming\UpdatePilot\Session Storage
+C:\Users\admin\AppData\Roaming\UpdatePilot\ShaderCache
+C:\Users\admin\AppData\Roaming\UpdatePilot\Shared Dictionary
+C:\Users\admin\AppData\Roaming\UpdatePilot\system-info.json
+C:\Users\admin\AppData\Roaming\UpdatePilot\blob_storage\91ba8edf-f614-4004-8af4-e467f037e75c
+C:\Users\admin\AppData\Roaming\UpdatePilot\Cache\Cache_Data
+C:\Users\admin\AppData\Roaming\UpdatePilot\Cache\No_Vary_Search
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\electron-preload
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\js
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\wasm
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\electron-preload\7A4FE89263577B76BCA7FF81389156B561DBE23BBE94B567B029263DA5C6ACAD-046EE14B76106E2E39DCF4D74A8AEE393DEDA01000D21673491EB8D652BB29D2.cache
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\js\index
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\js\index-dir
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\js\index-dir\the-real-index
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\wasm\index
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\wasm\index-dir
+C:\Users\admin\AppData\Roaming\UpdatePilot\Code Cache\wasm\index-dir\the-real-index
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnGraphiteCache\data_0
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnGraphiteCache\data_1
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnGraphiteCache\data_2
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnGraphiteCache\data_3
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnGraphiteCache\index
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnWebGPUCache\data_0
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnWebGPUCache\data_1
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnWebGPUCache\data_2
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnWebGPUCache\data_3
+C:\Users\admin\AppData\Roaming\UpdatePilot\DawnWebGPUCache\index
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUCache\data_0
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUCache\data_1
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUCache\data_2
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUCache\data_3
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUCache\index
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUPersistentCache\DawnGraphiteCache
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUPersistentCache\DawnGraphiteCache\5XJ5UUJO2R5KBAHTHVRG7U4AQWUOGHCP
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUPersistentCache\DawnGraphiteCache\5XJ5UUJO2R5KBAHTHVRG7U4AQWUOGHCP\cache.db
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUPersistentCache\DawnGraphiteCache\5XJ5UUJO2R5KBAHTHVRG7U4AQWUOGHCP\cache.db-wal
+C:\Users\admin\AppData\Roaming\UpdatePilot\GPUPersistentCache\DawnGraphiteCache\5XJ5UUJO2R5KBAHTHVRG7U4AQWUOGHCP\cache.journal
+C:\Users\admin\AppData\Roaming\UpdatePilot\GrShaderCache\data_0
+C:\Users\admin\AppData\Roaming\UpdatePilot\GrShaderCache\data_1
+C:\Users\admin\AppData\Roaming\UpdatePilot\GrShaderCache\data_2
+C:\Users\admin\AppData\Roaming\UpdatePilot\GrShaderCache\data_3
+C:\Users\admin\AppData\Roaming\UpdatePilot\GrShaderCache\index
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local Storage\leveldb
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local Storage\leveldb\000003.log
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local Storage\leveldb\CURRENT
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local Storage\leveldb\LOCK
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local Storage\leveldb\LOG
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local Storage\leveldb\LOG.old
+C:\Users\admin\AppData\Roaming\UpdatePilot\Local Storage\leveldb\MANIFEST-000001
+C:\Users\admin\AppData\Roaming\UpdatePilot\Network\Network Persistent State
+C:\Users\admin\AppData\Roaming\UpdatePilot\Network\NetworkDataMigrated
+C:\Users\admin\AppData\Roaming\UpdatePilot\Network\Trust Tokens
+C:\Users\admin\AppData\Roaming\UpdatePilot\Network\Trust Tokens-journal
+C:\Users\admin\AppData\Roaming\UpdatePilot\Session Storage\000003.log
+C:\Users\admin\AppData\Roaming\UpdatePilot\Session Storage\CURRENT
+C:\Users\admin\AppData\Roaming\UpdatePilot\Session Storage\LOCK
+C:\Users\admin\AppData\Roaming\UpdatePilot\Session Storage\LOG
+C:\Users\admin\AppData\Roaming\UpdatePilot\Session Storage\LOG.old
+C:\Users\admin\AppData\Roaming\UpdatePilot\Session Storage\MANIFEST-000001
+C:\Users\admin\AppData\Roaming\UpdatePilot\ShaderCache\data_0
+C:\Users\admin\AppData\Roaming\UpdatePilot\ShaderCache\data_1
+C:\Users\admin\AppData\Roaming\UpdatePilot\ShaderCache\data_2
+C:\Users\admin\AppData\Roaming\UpdatePilot\ShaderCache\data_3
+C:\Users\admin\AppData\Roaming\UpdatePilot\ShaderCache\index
+C:\Users\admin\AppData\Roaming\UpdatePilot\Shared Dictionary\cache
+C:\Users\admin\AppData\Roaming\UpdatePilot\Shared Dictionary\db
+C:\Users\admin\AppData\Roaming\UpdatePilot\Shared Dictionary\db-journal
+C:\Users\admin\AppData\Roaming\UpdatePilot\Shared Dictionary\cache\index
+C:\Users\admin\AppData\Roaming\UpdatePilot\Shared Dictionary\cache\index-dir
+C:\Users\admin\AppData\Roaming\UpdatePilot\Shared Dictionary\cache\index-dir\the-real-index

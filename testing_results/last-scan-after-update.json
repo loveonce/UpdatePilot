@@ -1,0 +1,62 @@
+{
+  "updates": [
+    {
+      "key": "wu:6a246595-650e-44bd-a7c0-3377a019f72b:200",
+      "id": "6a246595-650e-44bd-a7c0-3377a019f72b",
+      "name": "Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.463.476.0) - Current Channel (Broad)",
+      "category": "windows",
+      "details": "KB2267602",
+      "installedVersion": "",
+      "availableVersion": "",
+      "whqlCertified": false,
+      "source": "Microsoft Windows Update"
+    },
+    {
+      "key": "wu:174c1bb6-4483-4646-851e-f16318c81743:1",
+      "id": "174c1bb6-4483-4646-851e-f16318c81743",
+      "name": "Broadcom Inc. Display Driver Update (9.17.11.4)",
+      "category": "drivers",
+      "details": "Verified / WHQL-Certified OEM Driver",
+      "installedVersion": "",
+      "availableVersion": "",
+      "whqlCertified": true,
+      "source": "Verified / WHQL-Certified Sources"
+    },
+    {
+      "key": "gamecomp:game-vcredist-2010-x86",
+      "id": "game-vcredist-2010-x86",
+      "name": "Microsoft Visual C++ 2010 Redistributable (x86)",
+      "category": "drivers",
+      "details": "Microsoft Visual C++ 2010 SP1 32-bit gaming runtime for classic Steam games. • WHQL Verified Game Component",
+      "installedVersion": "Not Installed",
+      "availableVersion": "10.0.40219.0",
+      "whqlCertified": true,
+      "source": "Microsoft Corporation Official Database",
+      "vendor": "Microsoft Corporation",
+      "vendorId": "MSFT",
+      "downloadUrl": "https://download.microsoft.com/download/1/6/5/165255E7-1014-4D0A-B094-B6A430A6BFFC/vcredist_x86.exe",
+      "packageSizeMB": 4.8,
+      "deviceDescription": "Microsoft Visual C++ 2010 Redistributable (x86) Gaming Runtime",
+      "hardwareId": "GAME\\GAME-VCREDIST-2010-X86",
+      "releaseDate": "2011-08-09",
+      "isOemDbDriver": true,
+      "isGameDriver": true,
+      "isGameReady": true,
+      "isMissingDriver": false,
+      "silentArgs": [
+        "/q",
+        "/norestart"
+      ]
+    }
+  ],
+  "warnings": [],
+  "scannedAt": "2026-11-26T13:06:20.159Z",
+  "scannedCategories": {
+    "apps": true,
+    "windows": true,
+    "drivers": true,
+    "gameDrivers": true,
+    "missingDrivers": true
+  },
+  "installable": true
+}

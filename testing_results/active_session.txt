@@ -1,0 +1,3 @@
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+ admin                 console             1  Active      none   11/26/2026 9:33 PM
+

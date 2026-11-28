@@ -1,0 +1,32 @@
+
+Name                                       
+----                                       
+backup                                     
+blob_storage                               
+Cache                                      
+Code Cache                                 
+DawnGraphiteCache                          
+DawnWebGPUCache                            
+download                                   
+GPUCache                                   
+GPUPersistentCache                         
+GrShaderCache                              
+Local Storage                              
+logs                                       
+Network                                    
+Session Storage                            
+ShaderCache                                
+Shared Dictionary                          
+declarative_performance_observer.db        
+declarative_performance_observer.db-journal
+DIPS                                       
+DIPS-wal                                   
+last-scan.json                             
+Local State                                
+lockfile                                   
+Preferences                                
+settings.json                              
+system-info.json                           
+
+
+

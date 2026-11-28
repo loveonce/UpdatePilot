@@ -1,0 +1,1 @@
+Get-ChildItem -Path "$env:APPDATA\UpdatePilot" -Recurse | Select-Object FullName

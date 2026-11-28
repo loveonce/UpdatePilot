@@ -1,0 +1,12 @@
+[
+  {
+    "id": "2026-11-27T05-25-48-544Z",
+    "date": "2026-11-27 05:25:48",
+    "total": 3,
+    "installed": 1,
+    "failed": 2,
+    "htmlPath": "C:\\Users\\admin\\AppData\\Roaming\\updatepilot\\logs\\update-report-2026-11-27T05-25-48-544Z.html",
+    "textPath": "C:\\Users\\admin\\AppData\\Roaming\\updatepilot\\logs\\update-log-2026-11-27T05-25-48-544Z.txt",
+    "summary": "1 installed, 2 failed"
+  }
+]

@@ -1,0 +1,6 @@
+Id MainWindowHandle MainWindowTitle
+  -- ---------------- ---------------
+6556                0                
+6760                0                
+7128                0                
+8284                0
