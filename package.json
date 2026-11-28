@@ -1,0 +1,71 @@
+{
+  "name": "updatepilot",
+  "description": "All-in-one high performance Windows driver, system software, and package update suite.",
+  "author": "Love Malhotra",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "prebuild": "node scripts/sync-brand.cjs",
+    "sync:brand": "node scripts/sync-brand.cjs",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "desktop": "electron .",
+    "build:installer": "npm run build:inno",
+    "build:win": "npm run build:inno",
+    "build:inno": "npm run build && node ./node_modules/electron-builder/cli.js --dir && node scripts/build-inno.cjs",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "electron": "^44.5.0",
+    "electron-builder": "^26.15.3",
+    "lucide-react": "^1.49.0",
+    "oxlint": "^1.81.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  },
+  "build": {
+    "appId": "com.updatepilot.app",
+    "productName": "UpdatePilot",
+    "compression": "maximum",
+    "electronDist": "node_modules/electron/dist",
+    "afterPack": "scripts/after-pack.cjs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "config/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "src/logo.ico",
+      "target": [
+        "dir"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "differentialPackage": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "UpdatePilot"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}
