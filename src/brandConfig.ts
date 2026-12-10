@@ -19,8 +19,8 @@ export const brandConfig = {
   "privacyPolicyUrl": "https://updatepilot.io/privacy",
   "termsUrl": "https://updatepilot.io/terms",
   "documentationUrl": "https://updatepilot.io/docs",
-  "updateCheckUrl": "https://raw.githubusercontent.com/lovemalhotra/UpdatePilot/main/release/manifest.json",
-  "updateDownloadUrl": "https://github.com/lovemalhotra/UpdatePilot/releases/latest",
+  "updateCheckUrl": "https://api.github.com/repos/loveonce/UpdatePilot/releases/latest",
+  "updateDownloadUrl": "https://github.com/loveonce/UpdatePilot/releases/latest",
   "liveCatalog": {
     "enabled": true,
     "apiUrl": "http://127.0.0.1:4780/v1/catalog",
