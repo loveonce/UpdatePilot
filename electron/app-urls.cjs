@@ -10,8 +10,8 @@ const CONFIG_PATH = path.join(__dirname, '..', 'config', 'brand-config.json')
 const DEFAULT_URLS = {
   websiteUrl: 'https://updatepilot.io',
   helpUrl: 'https://updatepilot.io/help',
-  updateCheckUrl: 'https://raw.githubusercontent.com/lovemalhotra/UpdatePilot/main/release/manifest.json',
-  updateDownloadUrl: 'https://github.com/lovemalhotra/UpdatePilot/releases/latest',
+  updateCheckUrl: 'https://api.github.com/repos/loveonce/UpdatePilot/releases/latest',
+  updateDownloadUrl: 'https://github.com/loveonce/UpdatePilot/releases/latest',
   supportEmail: 'support@updatepilot.io',
   privacyPolicyUrl: 'https://updatepilot.io/privacy',
   termsUrl: 'https://updatepilot.io/terms',
@@ -96,21 +96,28 @@ function setRegistryValue(valueName, valueData) {
  * Get all application URLs, checking Windows Registry first, then falling back to config/brand-config.json.
  * If registry entries do not exist, they are automatically written to HKCU for persistence.
  */
+function isLegacyBrokenUrl(urlStr) {
+  return !urlStr || /lovemalhotra\/UpdatePilot/i.test(urlStr)
+}
+
 function getAppUrls() {
   const defaults = getDefaultUrls()
 
-  const websiteUrl = queryRegistryValue('WebsiteUrl') || defaults.websiteUrl
-  const helpUrl = queryRegistryValue('HelpUrl') || defaults.helpUrl
-  const updateCheckUrl = queryRegistryValue('UpdateCheckUrl') || defaults.updateCheckUrl
-  const updateDownloadUrl = queryRegistryValue('UpdateDownloadUrl') || defaults.updateDownloadUrl
+  const rawWebsite = queryRegistryValue('WebsiteUrl')
+  const rawHelp = queryRegistryValue('HelpUrl')
+  const rawCheck = queryRegistryValue('UpdateCheckUrl')
+  const rawDownload = queryRegistryValue('UpdateDownloadUrl')
 
-  // Ensure registry is seeded if not present
-  if (!queryRegistryValue('WebsiteUrl')) {
-    setRegistryValue('WebsiteUrl', websiteUrl)
-    setRegistryValue('HelpUrl', helpUrl)
-    setRegistryValue('UpdateCheckUrl', updateCheckUrl)
-    setRegistryValue('UpdateDownloadUrl', updateDownloadUrl)
-  }
+  const websiteUrl = rawWebsite || defaults.websiteUrl
+  const helpUrl = rawHelp || defaults.helpUrl
+  const updateCheckUrl = isLegacyBrokenUrl(rawCheck) ? defaults.updateCheckUrl : rawCheck
+  const updateDownloadUrl = isLegacyBrokenUrl(rawDownload) ? defaults.updateDownloadUrl : rawDownload
+
+  // Ensure registry is seeded or migrated from legacy broken URLs
+  if (!rawWebsite) setRegistryValue('WebsiteUrl', websiteUrl)
+  if (!rawHelp) setRegistryValue('HelpUrl', helpUrl)
+  if (rawCheck !== updateCheckUrl) setRegistryValue('UpdateCheckUrl', updateCheckUrl)
+  if (rawDownload !== updateDownloadUrl) setRegistryValue('UpdateDownloadUrl', updateDownloadUrl)
 
   return {
     websiteUrl,

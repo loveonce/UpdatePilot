@@ -14,8 +14,8 @@
 #define MyAppAssocKey StringChange(MyAppAssocName, " ", "") + MyAppAssocExt
 #define MyWebsiteUrl "https://updatepilot.io"
 #define MyHelpUrl "https://updatepilot.io/help"
-#define MyUpdateCheckUrl "https://raw.githubusercontent.com/lovemalhotra/UpdatePilot/main/release/manifest.json"
-#define MyUpdateDownloadUrl "https://github.com/lovemalhotra/UpdatePilot/releases/latest"
+#define MyUpdateCheckUrl "https://api.github.com/repos/loveonce/UpdatePilot/releases/latest"
+#define MyUpdateDownloadUrl "https://github.com/loveonce/UpdatePilot/releases/latest"
 
 [Setup]
 ; Unique AppId for UpdatePilot
