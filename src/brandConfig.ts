@@ -3,7 +3,7 @@ export const brandConfig = {
   "appName": "UpdatePilot",
   "appSlug": "updatepilot",
   "appId": "com.updatepilot.app",
-  "version": "1.0.0",
+  "version": "1.0.5",
   "guid": "{9AF3A363-AF0D-4BF1-94A6-6242849119EB}",
   "tagline": "Find. Update. Maintain.",
   "description": "All-in-one high performance Windows driver, system software, and package update suite.",
@@ -21,6 +21,16 @@ export const brandConfig = {
   "documentationUrl": "https://updatepilot.io/docs",
   "updateCheckUrl": "https://raw.githubusercontent.com/lovemalhotra/UpdatePilot/main/release/manifest.json",
   "updateDownloadUrl": "https://github.com/lovemalhotra/UpdatePilot/releases/latest",
+  "liveCatalog": {
+    "enabled": true,
+    "apiUrl": "http://127.0.0.1:4780/v1/catalog",
+    "readKey": "up-live-read-v1",
+    "writeKey": "up-live-write-v1",
+    "permissions": {
+      "read": true,
+      "write": true
+    }
+  },
   "marketing": {
     "enabled": true,
     "badgeText": "70% OFF",

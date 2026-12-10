@@ -18,6 +18,7 @@ if (fs.existsSync(electronBin)) {
     cwd: rootDir,
     stdio: 'inherit',
     env: cleanEnv,
+    timeout: 15000,
   });
 }
 

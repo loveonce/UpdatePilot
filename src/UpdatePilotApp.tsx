@@ -73,6 +73,7 @@ import type {
   ScanProgress,
   FullSystemInfo,
   ToolsOverviewData,
+  CatalogStats,
 } from './electron'
 import { getTranslation } from './i18n/translations'
 import { LanguageDropdown } from './components/LanguageDropdown'
@@ -132,6 +133,16 @@ const defaultSettings: AppSettings = {
     silentScan: true,
     notifyOnUpdate: true,
     autoInstall: false,
+  },
+  liveCatalog: {
+    enabled: true,
+    apiUrl: (brandConfig as { liveCatalog?: { apiUrl?: string } }).liveCatalog?.apiUrl || 'http://127.0.0.1:4780/v1/catalog',
+    readKey: (brandConfig as { liveCatalog?: { readKey?: string } }).liveCatalog?.readKey || 'up-live-read-v1',
+    writeKey: (brandConfig as { liveCatalog?: { writeKey?: string } }).liveCatalog?.writeKey || 'up-live-write-v1',
+    permissions: {
+      read: true,
+      write: true,
+    },
   },
 }
 
@@ -288,6 +299,16 @@ function UpdatePilotApp() {
   const [settingsTab, setSettingsTab] = useState<SettingsTab>('general')
   const [updateLogs, setUpdateLogs] = useState<Array<{ id: string; date: string; total: number; installed: number; failed: number; htmlPath?: string; textPath?: string; summary?: string }>>([])
   const [loadingLogs, setLoadingLogs] = useState(false)
+  const [catalogStats, setCatalogStats] = useState<CatalogStats | null>(null)
+  const [showLiveCatalogModal, setShowLiveCatalogModal] = useState(false)
+  const [syncingLiveCatalog, setSyncingLiveCatalog] = useState(false)
+
+  const loadCatalogStats = useCallback(async () => {
+    try {
+      const stats = await window.updatePilot?.getCatalogStats()
+      if (stats) setCatalogStats(stats)
+    } catch {}
+  }, [])
 
   const loadUpdateLogs = useCallback(async () => {
     try {
@@ -305,7 +326,10 @@ function UpdatePilotApp() {
     if (screen === 'settings' && (settingsTab === 'logs' || settingsTab === 'drivers')) {
       void loadUpdateLogs()
     }
-  }, [screen, settingsTab, loadUpdateLogs])
+    if (screen === 'settings' && (settingsTab === 'scan' || settingsTab === 'drivers')) {
+      void loadCatalogStats()
+    }
+  }, [screen, settingsTab, loadUpdateLogs, loadCatalogStats])
   const [selectedIgnoredIds, setSelectedIgnoredIds] = useState<string[]>([])
   const [language, setLanguage] = useState<string>('en')
   const t = useCallback((key: string) => getTranslation(language, key), [language])
@@ -727,8 +751,8 @@ function UpdatePilotApp() {
     )
   }
 
-  async function startScan() {
-    startScanRef.current = startScan
+  async function startScan(forceGlobalSync = false) {
+    startScanRef.current = () => startScan(false)
     if (scanning) return
     setBackgroundScanning(false)
     setScanning(true)
@@ -752,7 +776,7 @@ function UpdatePilotApp() {
           setScanCounts((curr) => ({ ...curr, [prog.stage]: prog.count }))
         }
       })
-      const result = await window.updatePilot.scanAvailableUpdates(settings.scanCategories)
+      const result = await window.updatePilot.scanAvailableUpdates(settings.scanCategories, { forceGlobalSync })
       if (result.cancelled) {
         setScreen('home')
         return
@@ -766,6 +790,7 @@ function UpdatePilotApp() {
       setFilter('all')
       setLastScan(result.scannedAt ?? new Date().toISOString())
       setScreen('results')
+      void loadCatalogStats()
 
       const drivers = result.updates.filter((u) => u.category === 'drivers')
       const sampleDrivers = drivers.slice(0, 3).map((u) => ({
@@ -2078,7 +2103,7 @@ function UpdatePilotApp() {
                   <button
                     className="cta-button-glowing"
                     type="button"
-                    onClick={startScan}
+                    onClick={() => void startScan(false)}
                     disabled={scanning}
                   >
                     <Search size={18} strokeWidth={2.4} />
@@ -3600,6 +3625,60 @@ function UpdatePilotApp() {
                         })}
                       >
                         <div className="toggle-knob" />
+                      </div>
+                    </div>
+
+                    {/* UpdatePilot Live + Local Catalog Database Status */}
+                    <div className="catalog-db-footer-bar">
+                      <div className="catalog-db-info">
+                        <Database size={15} className="catalog-db-icon" />
+                        <div className="catalog-db-text">
+                          <span className="catalog-db-title">
+                            UpdatePilot Live Catalog Database
+                            {catalogStats?.liveStatus && (
+                              <span className={`catalog-live-dot ${catalogStats.liveStatus.online ? 'online' : 'offline'}`}>
+                                {catalogStats.liveStatus.online ? 'Live Online' : 'Local Mirror'}
+                              </span>
+                            )}
+                          </span>
+                          <span className="catalog-db-sub">
+                            {catalogStats
+                              ? `${catalogStats.totalDrivers} Drivers (${catalogStats.learnedDrivers} Learned) • ${catalogStats.totalSoftware} Software (${catalogStats.learnedSoftware} Learned) • Perm: ${settings.liveCatalog?.permissions?.read !== false ? 'R' : '-'}/${settings.liveCatalog?.permissions?.write !== false ? 'W' : '-'}`
+                              : 'Loading live database statistics...'}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="catalog-db-actions">
+                        <button
+                          type="button"
+                          className="catalog-db-btn"
+                          onClick={() => setShowLiveCatalogModal(true)}
+                          title="Configure Live Server Database URL & Read/Write Permissions"
+                        >
+                          <Globe size={12} />
+                          <span>Live DB</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="catalog-db-btn"
+                          onClick={() => void startScan(true)}
+                          title="Query live global servers now and upload new entries to Live DB"
+                        >
+                          <RotateCw size={12} />
+                          <span>Sync Global</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="catalog-db-btn secondary"
+                          onClick={async () => {
+                            const updated = await window.updatePilot?.clearLearnedCatalog()
+                            if (updated) setCatalogStats(updated)
+                          }}
+                          title="Reset dynamically learned entries back to default catalog"
+                        >
+                          <Trash2 size={12} />
+                          <span>Reset</span>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -6075,6 +6154,166 @@ function UpdatePilotApp() {
               </button>
               <button className="cta-button-glowing" style={{ flex: 1 }} type="button" onClick={() => setShowHelpModal(false)}>
                 <span>{t('common.gotIt') || 'Got it'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Live Catalog Server Config & Permissions Modal */}
+      {showLiveCatalogModal && (
+        <div className="modal-overlay" onClick={() => setShowLiveCatalogModal(false)}>
+          <div className="about-modal-dialog live-catalog-modal-dialog" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" type="button" onClick={() => setShowLiveCatalogModal(false)}>
+              <X size={16} />
+            </button>
+            <div className="about-modal-header" style={{ marginBottom: '12px' }}>
+              <div className="about-logo-wrapper">
+                <Database size={26} style={{ color: '#2dd4bf' }} />
+              </div>
+              <div className="about-title-block">
+                <h2 className="about-app-title" style={{ fontSize: '16px' }}>Live Server Catalog Database</h2>
+                <span className="about-app-badge">
+                  {catalogStats?.liveStatus?.online ? 'Server Online' : 'Local Mirror Active'}
+                </span>
+              </div>
+            </div>
+
+            <div className="live-catalog-form">
+              <div className="setting-row" style={{ padding: '6px 0' }}>
+                <div className="setting-info">
+                  <span className="setting-label">Enable Live Server Database</span>
+                  <span className="setting-sub">Read/Write catalog directly from remote live server</span>
+                </div>
+                <div
+                  className={`toggle-switch ${settings.liveCatalog?.enabled !== false ? 'active' : ''}`}
+                  onClick={() => void persistSettings({
+                    ...settings,
+                    liveCatalog: {
+                      enabled: settings.liveCatalog?.enabled === false,
+                      apiUrl: settings.liveCatalog?.apiUrl || defaultSettings.liveCatalog!.apiUrl,
+                      readKey: settings.liveCatalog?.readKey || 'up-live-read-v1',
+                      writeKey: settings.liveCatalog?.writeKey || 'up-live-write-v1',
+                      permissions: settings.liveCatalog?.permissions || { read: true, write: true },
+                    },
+                  })}
+                >
+                  <div className="toggle-knob" />
+                </div>
+              </div>
+
+              <div className="driver-setting-group" style={{ marginTop: '6px', marginBottom: '8px' }}>
+                <label className="driver-setting-label">Live Database API Endpoint</label>
+                <input
+                  type="text"
+                  className="text-input-field"
+                  value={settings.liveCatalog?.apiUrl || ''}
+                  placeholder="http://127.0.0.1:4780/v1/catalog"
+                  onChange={(e) => setSettings({
+                    ...settings,
+                    liveCatalog: {
+                      enabled: settings.liveCatalog?.enabled !== false,
+                      apiUrl: e.target.value,
+                      readKey: settings.liveCatalog?.readKey || 'up-live-read-v1',
+                      writeKey: settings.liveCatalog?.writeKey || 'up-live-write-v1',
+                      permissions: settings.liveCatalog?.permissions || { read: true, write: true },
+                    },
+                  })}
+                  onBlur={() => void persistSettings(settings)}
+                />
+              </div>
+
+              <div className="live-catalog-perms-row">
+                <div
+                  className="settings-checkbox-item"
+                  onClick={() => void persistSettings({
+                    ...settings,
+                    liveCatalog: {
+                      enabled: settings.liveCatalog?.enabled !== false,
+                      apiUrl: settings.liveCatalog?.apiUrl || defaultSettings.liveCatalog!.apiUrl,
+                      readKey: settings.liveCatalog?.readKey || 'up-live-read-v1',
+                      writeKey: settings.liveCatalog?.writeKey || 'up-live-write-v1',
+                      permissions: {
+                        read: !(settings.liveCatalog?.permissions?.read !== false),
+                        write: settings.liveCatalog?.permissions?.write !== false,
+                      },
+                    },
+                  })}
+                >
+                  <button
+                    type="button"
+                    className={`custom-checkbox ${settings.liveCatalog?.permissions?.read !== false ? 'checked' : ''}`}
+                  >
+                    {settings.liveCatalog?.permissions?.read !== false && <Check size={12} strokeWidth={3} />}
+                  </button>
+                  <span>Read Permission (Fetch Catalog)</span>
+                </div>
+
+                <div
+                  className="settings-checkbox-item"
+                  onClick={() => void persistSettings({
+                    ...settings,
+                    liveCatalog: {
+                      enabled: settings.liveCatalog?.enabled !== false,
+                      apiUrl: settings.liveCatalog?.apiUrl || defaultSettings.liveCatalog!.apiUrl,
+                      readKey: settings.liveCatalog?.readKey || 'up-live-read-v1',
+                      writeKey: settings.liveCatalog?.writeKey || 'up-live-write-v1',
+                      permissions: {
+                        read: settings.liveCatalog?.permissions?.read !== false,
+                        write: !(settings.liveCatalog?.permissions?.write !== false),
+                      },
+                    },
+                  })}
+                >
+                  <button
+                    type="button"
+                    className={`custom-checkbox ${settings.liveCatalog?.permissions?.write !== false ? 'checked' : ''}`}
+                  >
+                    {settings.liveCatalog?.permissions?.write !== false && <Check size={12} strokeWidth={3} />}
+                  </button>
+                  <span>Write Permission (Add New Entries)</span>
+                </div>
+              </div>
+
+              {catalogStats?.liveStatus && (
+                <div className="live-catalog-status-box">
+                  <div>Endpoint: <strong>{catalogStats.liveStatus.endpoint}</strong></div>
+                  <div>
+                    Status: <strong>{catalogStats.liveStatus.online ? 'Connected' : 'Offline Fallback'}</strong>
+                    {' • '}Pending Upload Queue: <strong>{catalogStats.pendingQueueCount || 0}</strong>
+                  </div>
+                  {catalogStats.liveStatus.lastError && (
+                    <div style={{ color: '#fda4af' }}>Note: {catalogStats.liveStatus.lastError}</div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="about-modal-footer" style={{ marginTop: '14px' }}>
+              <button
+                className="cta-button-secondary"
+                type="button"
+                disabled={syncingLiveCatalog}
+                onClick={async () => {
+                  setSyncingLiveCatalog(true)
+                  try {
+                    await persistSettings(settings)
+                    const res = await window.updatePilot?.syncLiveCatalog()
+                    if (res?.stats) setCatalogStats(res.stats)
+                  } finally {
+                    setSyncingLiveCatalog(false)
+                  }
+                }}
+              >
+                <RotateCw size={14} className={syncingLiveCatalog ? 'rotating-icon' : ''} />
+                <span>{syncingLiveCatalog ? 'Syncing...' : 'Sync & Test Live DB'}</span>
+              </button>
+              <button
+                className="cta-button-glowing"
+                type="button"
+                onClick={() => setShowLiveCatalogModal(false)}
+              >
+                <span>{t('common.close') || 'Close'}</span>
               </button>
             </div>
           </div>

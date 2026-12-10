@@ -19,13 +19,18 @@ try {
   }
 } catch {}
 
+app.disableHardwareAcceleration();
 app.whenReady().then(async () => {
-  const win = new BrowserWindow({
-    width: 720,
-    height: 480,
-    show: false,
-    frame: false,
-  });
+  try {
+    const win = new BrowserWindow({
+      width: 720,
+      height: 480,
+      show: false,
+      frame: false,
+      webPreferences: {
+        offscreen: true,
+      },
+    });
 
   const htmlContent = `
   <!DOCTYPE html>
@@ -281,8 +286,12 @@ app.whenReady().then(async () => {
   await win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(htmlContent)}`);
   await new Promise(resolve => setTimeout(resolve, 800));
 
-  const image = await win.webContents.capturePage();
-  fs.writeFileSync(outPath, image.toPNG());
-  console.log('Successfully generated designer installer background:', outPath, '(', image.toPNG().length, 'bytes)');
-  app.quit();
+    const image = await win.webContents.capturePage();
+    fs.writeFileSync(outPath, image.toPNG());
+    console.log('Successfully generated designer installer background:', outPath, '(', image.toPNG().length, 'bytes)');
+  } catch (err) {
+    console.warn('Warning: could not regenerate designer installer background:', err?.message || err);
+  } finally {
+    app.quit();
+  }
 });

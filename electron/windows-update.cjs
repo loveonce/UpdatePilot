@@ -36,14 +36,37 @@ try {
         $detail = 'Windows system update'
       }
 
+      $hwId = ''
+      $drvManuf = ''
+      $drvClass = ''
+      $drvModel = ''
+      $availVer = ''
+      try {
+        if ($category -eq 'drivers') {
+          if ($update.DriverHardwareID) { $hwId = [string]$update.DriverHardwareID }
+          if ($update.DriverManufacturer) { $drvManuf = [string]$update.DriverManufacturer }
+          if ($update.DriverClass) { $drvClass = [string]$update.DriverClass }
+          if ($update.DriverModel) { $drvModel = [string]$update.DriverModel }
+        }
+        $titleStr = [string]$update.Title
+        if ($titleStr -match '\b(?:Version\s+)?(\d+\.\d+\.\d+(?:\.\d+)?)\b') {
+          $availVer = $matches[1]
+        }
+      } catch {}
+
       $items.Add([PSCustomObject]@{
         key = "wu:$($update.Identity.UpdateID):$($update.Identity.RevisionNumber)"
         id = [string]$update.Identity.UpdateID
+        revisionNumber = [int]$update.Identity.RevisionNumber
         name = [string]$update.Title
         category = $category
         details = $detail
         installedVersion = ''
-        availableVersion = ''
+        availableVersion = $availVer
+        hardwareId = $hwId
+        vendor = $drvManuf
+        deviceClass = $drvClass
+        deviceDescription = $drvModel
         whqlCertified = ($category -eq 'drivers')
         source = if ($category -eq 'drivers') { 'Verified / WHQL-Certified Sources' } else { 'Microsoft Windows Update' }
       })

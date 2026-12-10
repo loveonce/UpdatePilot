@@ -2,6 +2,7 @@ const { execFile } = require('node:child_process')
 const os = require('node:os')
 const fs = require('node:fs')
 const path = require('node:path')
+const { isAvailableVersionNewer } = require('./catalog-schema.cjs')
 
 /**
  * Essential PC Gaming Runtimes & Components Catalog
@@ -269,8 +270,8 @@ function scanInstalledGameRuntimes() {
 }
 
 /**
- * Scans the machine for missing or outdated game runtimes and components.
- * Returns driver items compatible with UpdatePilot's driver schema.
+ * Scans the machine for installed game runtimes/components that actually have a newer version available.
+ * Uninstalled optional runtimes (VC++ 2008/2010/2012/2013, XNA, OpenAL, PhysX) are never forced on users.
  */
 async function scanGameComponents() {
   const installedMap = await scanInstalledGameRuntimes()
@@ -278,35 +279,33 @@ async function scanGameComponents() {
 
   for (const comp of GAME_RUNTIMES_CATALOG) {
     const installedVer = installedMap[comp.id]
-    // If not installed at all, or if installed version is older
-    const isMissing = !installedVer
-    const isOutdated = isMissing
+    // Only suggest an update if this runtime is actually installed and outdated
+    if (!installedVer) continue
+    if (!isAvailableVersionNewer(installedVer, comp.availableVersion)) continue
 
-    if (isOutdated) {
-      gameComponentUpdates.push({
-        key: `gamecomp:${comp.id}`,
-        id: comp.id,
-        name: comp.name,
-        category: 'drivers',
-        details: `${comp.details} • WHQL Verified Game Component`,
-        installedVersion: isMissing ? 'Not Installed' : installedVer,
-        availableVersion: comp.availableVersion,
-        whqlCertified: true,
-        source: `${comp.vendor} Official Database`,
-        vendor: comp.vendor,
-        vendorId: comp.vendorId,
-        downloadUrl: comp.downloadUrl,
-        packageSizeMB: comp.packageSizeMB,
-        deviceDescription: `${comp.name} Gaming Runtime`,
-        hardwareId: `GAME\\${comp.id.toUpperCase()}`,
-        releaseDate: comp.releaseDate,
-        isOemDbDriver: true,
-        isGameDriver: true,
-        isGameReady: true,
-        isMissingDriver: false,
-        silentArgs: comp.silentArgs,
-      })
-    }
+    gameComponentUpdates.push({
+      key: `gamecomp:${comp.id}`,
+      id: comp.id,
+      name: comp.name,
+      category: 'drivers',
+      details: `${comp.details} • WHQL Verified Game Component`,
+      installedVersion: installedVer,
+      availableVersion: comp.availableVersion,
+      whqlCertified: true,
+      source: `${comp.vendor} Official Database`,
+      vendor: comp.vendor,
+      vendorId: comp.vendorId,
+      downloadUrl: comp.downloadUrl,
+      packageSizeMB: comp.packageSizeMB,
+      deviceDescription: `${comp.name} Gaming Runtime`,
+      hardwareId: `GAME\\${comp.id.toUpperCase()}`,
+      releaseDate: comp.releaseDate,
+      isOemDbDriver: true,
+      isGameDriver: true,
+      isGameReady: true,
+      isMissingDriver: false,
+      silentArgs: comp.silentArgs,
+    })
   }
 
   return gameComponentUpdates

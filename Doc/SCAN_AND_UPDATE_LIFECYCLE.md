@@ -4,9 +4,13 @@ This document explains the full lifecycle of discovering, analyzing, validating,
 
 ---
 
-## 1. Lifecycle Overview
+## 1. Live Server & Local Mirror Catalog Architecture
 
-UpdatePilot deploys a unified **Triple-Engine Scanning Pipeline** that runs concurrently to discover available updates across applications, operating system patches, and manufacturer hardware drivers:
+UpdatePilot maintains a centralized **Live Catalog Database Server** (`server/catalog-server.cjs`) paired with a synchronized offline mirror (`electron/local-catalog-db.cjs` stored at `%APPDATA%\updatepilot\updatepilot-catalog.json`). Both client and server share the canonical deduplication engine (`electron/catalog-schema.cjs`).
+
+The desktop client operates with configurable **Read & Write Permissions**:
+- **READ (`GET /v1/catalog`)**: Prior to hardware/software evaluation, UpdatePilot reads the latest known outdated driver and software catalog entries from the Live Server Database (falling back seamlessly to the local mirror if offline).
+- **WRITE (`POST /v1/catalog/entries`)**: Whenever external Global Servers (WinGet or Microsoft Windows Update COM) discover outdated drivers, software, or Windows patches missing from our database, UpdatePilot writes them to the Live Catalog Server using its write credentials (strictly deduplicated, zero duplicate entries, and auto-queued offline if the server is temporarily unreachable).
 
 ```mermaid
 sequenceDiagram
@@ -14,35 +18,42 @@ sequenceDiagram
     actor User
     participant UI as React UI (Renderer)
     participant Main as Electron Main (main.cjs)
-    participant Pkg as Native Package Engine
-    participant WU as Windows Update COM (windows-update.cjs)
-    participant OEM as Multi-Vendor OEM DB (oem-driver-db.cjs)
-    participant Reg as Registry & Icon Service
+    participant LocalDB as Sync Client (local-catalog-db.cjs)
+    participant LiveDB as Live Server DB (catalog-server.cjs)
+    participant GlobalSW as Global Software Server (WinGet)
+    participant GlobalWU as Global Windows/Driver Server (COM)
 
-    User->>UI: Clicks "Scan for updates"
-    UI->>Main: invoke('update-pilot:scan-available-updates')
-    
-    par Scan Software Updates
-        Main->>Pkg: scanAvailableUpgrades(signal)
-        Pkg->>Main: Parsed application updates list
-        Main-->>UI: emit('scan-progress', { stage: 'apps', status: 'complete', count })
-    and Scan Windows Updates
-        Main->>WU: scanWindowsUpdates(onProgress, signal)
-        WU-->>UI: stream progress ('windows' / 'drivers')
-        WU->>Main: Parsed Windows OS updates
-    and Scan OEM Hardware Drivers
-        Main->>OEM: scanOemDrivers(systemHardware, signal)
-        OEM-->>UI: stream progress ('drivers')
-        OEM->>Main: Matched OEM driver updates with WHQL validation
+    User->>UI: Clicks "Scan for Updates"
+    UI->>Main: invoke('update-pilot:scan-available-updates', categories, options)
+
+    Main->>LocalDB: queryLocalCatalogFirst(categories)
+    LocalDB->>LiveDB: GET /v1/catalog [Permission: READ]
+    LiveDB-->>LocalDB: Live Drivers, Software & Windows Catalog JSON
+    LocalDB->>LocalDB: Match Installed Registry Apps & PnP Hardware IDs
+    LocalDB-->>Main: Matched Outdated Items from Live/Local DB
+
+    alt Outdated Software Found in UpdatePilot DB (AND !forceGlobalSync)
+        Main-->>UI: Serve Software from UpdatePilot Live Database
+    else No Software Match in UpdatePilot DB
+        Main->>GlobalSW: scanAvailableUpgrades()
+        GlobalSW-->>Main: Live Outdated Applications
+        Main->>LocalDB: upsertSoftwareToLocalDb(globalApps)
+        LocalDB->>LiveDB: POST /v1/catalog/entries [Permission: WRITE]
+        LiveDB-->>LocalDB: Added/Updated (Zero Duplicates)
     end
 
-    Main->>Reg: addInstalledAppIcons(updates)
-    Reg->>Reg: Query Registry & app.getFileIcon()
-    Reg-->>Main: Augmented updates with base64 icons
+    alt Outdated Drivers / Windows Found in UpdatePilot DB (AND !forceGlobalSync)
+        Main-->>UI: Serve Drivers & Windows from UpdatePilot Live Database
+    else No Driver / Windows Match in UpdatePilot DB
+        Main->>GlobalWU: scanWindowsUpdates()
+        GlobalWU-->>Main: Live Outdated Drivers (HWID + Ver) & Windows Updates
+        Main->>LocalDB: upsertDriversToLocalDb() & upsertWindowsUpdatesToLocalDb()
+        LocalDB->>LiveDB: POST /v1/catalog/entries [Permission: WRITE]
+        LiveDB-->>LocalDB: Added/Updated (Zero Duplicates)
+    end
 
-    Main->>Main: Deduplicate & persist snapshot to last-scan.json
-    Main-->>UI: Return unified UpgradeScanResult
-    UI->>User: Render Results View with category filters & WHQL badges
+    Main->>Main: Cross-engine Deduplication & Icon Enrichment
+    Main-->>UI: Return UpgradeScanResult + dbSummary
 ```
 
 ---

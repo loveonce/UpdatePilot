@@ -1,0 +1,1357 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03T06:42:49.137Z",
+  "drivers": [
+    {
+      "uid": "oem:oem-intel-ipf",
+      "id": "oem-intel-ipf",
+      "key": "oem:8086:oem-intel-ipf",
+      "revisionNumber": 0,
+      "name": "Intel(R) Innovation Platform Framework (IPF) Driver",
+      "baseName": "intel(r) innovation platform framework (ipf) driver",
+      "vendor": "Intel",
+      "vendorId": "8086",
+      "deviceClass": "System",
+      "hardwareIds": [
+        "acpi\\ven_intc&dev_1085 acpi\\intc1085 *intc1085"
+      ],
+      "infName": "dptf_cpu.inf",
+      "availableVersion": "1.0.11400.38407",
+      "lastKnownInstalledVersion": "Missing Driver",
+      "releaseDate": "2024-07-28",
+      "downloadUrl": "https://download.lenovo.com/consumer/mobiles/ipf_intel_1.0.11400.38407.exe",
+      "mirrorUrl": "",
+      "packageSizeMB": 18.2,
+      "whqlCertified": true,
+      "source": "Intel Official Database",
+      "details": "Intel Corporation Official WHQL Driver • Power & Thermal Architecture Support",
+      "deviceDescription": "ACPI System Configuration Device (Intel)",
+      "isOemDbDriver": true,
+      "isGameDriver": false,
+      "isGameReady": false,
+      "isMissingDriver": false,
+      "isSeed": true,
+      "firstSeenAt": "2026-12-02T13:34:36.389Z",
+      "lastUpdatedAt": "2026-12-02T13:45:17.438Z",
+      "seenCount": 2
+    },
+    {
+      "uid": "oem:oem-asus-system-control-v3",
+      "id": "oem-asus-system-control-v3",
+      "key": "oem:1043:oem-asus-system-control-v3",
+      "revisionNumber": 0,
+      "name": "ASUS System Control Interface v3 (Power & Thermal Management)",
+      "baseName": "asus system control interface v3 (power & thermal management)",
+      "vendor": "ASUS",
+      "vendorId": "1043",
+      "deviceClass": "System",
+      "hardwareIds": [
+        "*pnp0c14"
+      ],
+      "infName": "asussci2.inf",
+      "availableVersion": "3.1.27.0",
+      "lastKnownInstalledVersion": "10.0.26100.1150",
+      "releaseDate": "2024-10-18",
+      "downloadUrl": "https://dlcdnets.asus.com/pub/ASUS/nb/Apps_for_Win10/ASUSSystemControlInterfaceV3/ASUSSystemControlInterfaceV3_v3.1.27.0.exe",
+      "mirrorUrl": "",
+      "packageSizeMB": 19.4,
+      "whqlCertified": true,
+      "source": "ASUS Official Database",
+      "details": "ASUS Official Driver Database (WHQL-Certified)",
+      "deviceDescription": "Microsoft Windows Management Interface for ACPI",
+      "isOemDbDriver": true,
+      "isGameDriver": false,
+      "isGameReady": false,
+      "isMissingDriver": false,
+      "isSeed": true,
+      "firstSeenAt": "2026-12-02T13:34:36.389Z",
+      "lastUpdatedAt": "2026-12-02T13:45:17.438Z",
+      "seenCount": 2
+    },
+    {
+      "uid": "oem:oem-realtek-audio-alc897",
+      "id": "oem-realtek-audio-alc897",
+      "key": "oem:10EC:oem-realtek-audio-alc897",
+      "revisionNumber": 0,
+      "name": "Realtek High Definition Audio Driver (UAD / WHQL)",
+      "baseName": "realtek high definition audio driver (uad / whql)",
+      "vendor": "Realtek",
+      "vendorId": "10EC",
+      "deviceClass": "MEDIA",
+      "hardwareIds": [
+        "hdaudio\\func_01"
+      ],
+      "infName": "HDXRT.inf",
+      "availableVersion": "6.0.9655.1",
+      "lastKnownInstalledVersion": "10.0.26100.9818",
+      "releaseDate": "2024-06-25",
+      "downloadUrl": "https://download.lenovo.com/consumer/mobiles/audio_realtek_6.0.9655.1_w11.exe",
+      "mirrorUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2024/06/realtek_audio_6.0.9655.1.cab",
+      "packageSizeMB": 42.5,
+      "whqlCertified": true,
+      "source": "Realtek Official Database",
+      "details": "Realtek Semiconductor Official Database (WHQL-Certified)",
+      "deviceDescription": "High Definition Audio Device",
+      "isOemDbDriver": true,
+      "isGameDriver": true,
+      "isGameReady": false,
+      "isMissingDriver": false,
+      "isSeed": true,
+      "firstSeenAt": "2026-12-02T13:34:36.389Z",
+      "lastUpdatedAt": "2026-12-02T13:45:17.438Z",
+      "seenCount": 2
+    },
+    {
+      "uid": "oem:oem-intel-chipset-me",
+      "id": "oem-intel-chipset-me",
+      "key": "oem:8086:oem-intel-chipset-me",
+      "revisionNumber": 0,
+      "name": "Intel(R) Management Engine (ME) Interface",
+      "baseName": "intel(r) management engine (me) interface",
+      "vendor": "Intel",
+      "vendorId": "8086",
+      "deviceClass": "System",
+      "hardwareIds": [
+        "swc\\06657a6d-fe0f-4c90-8dda-a1501c74ce4b"
+      ],
+      "infName": "heci.inf",
+      "availableVersion": "2418.6.1.0",
+      "lastKnownInstalledVersion": "2408.5.4.0",
+      "releaseDate": "2024-06-12",
+      "downloadUrl": "https://download.lenovo.com/consumer/mobiles/me_intel_2418.6.1.0.exe",
+      "mirrorUrl": "",
+      "packageSizeMB": 88,
+      "whqlCertified": true,
+      "source": "Intel Official Database",
+      "details": "Intel Corporation Official Driver Database (WHQL-Certified)",
+      "deviceDescription": "Intel(R) Management Engine WMI Provider",
+      "isOemDbDriver": true,
+      "isGameDriver": false,
+      "isGameReady": false,
+      "isMissingDriver": false,
+      "isSeed": true,
+      "firstSeenAt": "2026-12-02T13:34:36.389Z",
+      "lastUpdatedAt": "2026-12-02T13:45:17.438Z",
+      "seenCount": 2
+    },
+    {
+      "uid": "oem:oem-nvidia-geforce-rtx",
+      "id": "oem-nvidia-geforce-rtx",
+      "key": "oem:10DE:oem-nvidia-geforce-rtx",
+      "revisionNumber": 0,
+      "name": "NVIDIA GeForce Game Ready WHQL Display Driver",
+      "baseName": "nvidia geforce game ready whql display driver",
+      "vendor": "NVIDIA",
+      "vendorId": "10DE",
+      "deviceClass": "Display",
+      "hardwareIds": [
+        "pci\\ven_10de&dev_2803"
+      ],
+      "infName": "nv_dispig.inf",
+      "availableVersion": "32.0.16.1205",
+      "lastKnownInstalledVersion": "32.0.16.1088",
+      "releaseDate": "2024-11-12",
+      "downloadUrl": "https://us.download.nvidia.com/Windows/566.14/566.14-desktop-win10-win11-64bit-international-dch-whql.exe",
+      "mirrorUrl": "",
+      "packageSizeMB": 680,
+      "whqlCertified": true,
+      "source": "NVIDIA Official Database",
+      "details": "NVIDIA Game Ready Driver • Optimized for Latest AAA Games & Direct3D 12 Ultimate",
+      "deviceDescription": "NVIDIA GeForce RTX 4060 Ti",
+      "isOemDbDriver": true,
+      "isGameDriver": true,
+      "isGameReady": true,
+      "isMissingDriver": false,
+      "isSeed": true,
+      "firstSeenAt": "2026-12-02T13:34:36.389Z",
+      "lastUpdatedAt": "2026-12-02T13:45:17.438Z",
+      "seenCount": 2
+    }
+  ],
+  "software": [
+    {
+      "uid": "sw:google.antigravity",
+      "id": "Google.Antigravity",
+      "name": "Antigravity 2.32.1",
+      "normalizedName": "antigravity2321",
+      "matchNames": [
+        "antigravity 2.32.1",
+        "antigravity"
+      ],
+      "publisher": "Google",
+      "availableVersion": "2.37.0",
+      "lastKnownInstalledVersion": "2.32.1",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:figma.figma",
+      "id": "Figma.Figma",
+      "name": "Figma",
+      "normalizedName": "figma",
+      "matchNames": [
+        "figma"
+      ],
+      "publisher": "Figma",
+      "availableVersion": "126.12.8",
+      "lastKnownInstalledVersion": "126.11.7",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:fontforge.fontforge",
+      "id": "FontForge.FontForge",
+      "name": "FontForge version 07-11-2020",
+      "normalizedName": "fontforgeversion07112020",
+      "matchNames": [
+        "fontforge version 07-11-2020",
+        "fontforge"
+      ],
+      "publisher": "FontForge",
+      "availableVersion": "20251009",
+      "lastKnownInstalledVersion": "07-11-2020",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:git.git",
+      "id": "Git.Git",
+      "name": "Git",
+      "normalizedName": "git",
+      "matchNames": [
+        "git"
+      ],
+      "publisher": "Git",
+      "availableVersion": "2.56.1",
+      "lastKnownInstalledVersion": "2.56.0.4",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:google.chrome",
+      "id": "Google.Chrome",
+      "name": "Google Chrome",
+      "normalizedName": "googlechrome",
+      "matchNames": [
+        "google chrome"
+      ],
+      "publisher": "Google",
+      "availableVersion": "158.0.8127.108",
+      "lastKnownInstalledVersion": "158.0.8127.107",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:maxon.cinema4d.2026",
+      "id": "Maxon.Cinema4D.2026",
+      "name": "Maxon Cinema 4D 2026",
+      "normalizedName": "maxoncinema4d2026",
+      "matchNames": [
+        "maxon cinema 4d 2026"
+      ],
+      "publisher": "Maxon",
+      "availableVersion": "2026.4.0",
+      "lastKnownInstalledVersion": "2026.3.4",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:microsoft.vcredist.2015+.x64",
+      "id": "Microsoft.VCRedist.2015+.x64",
+      "name": "Microsoft Visual C++ v14 Redistributable (x64) - 14.51.36247",
+      "normalizedName": "microsoftvisualcplusplusv14redistributablex64145136247",
+      "matchNames": [
+        "microsoft visual c++ v14 redistributable (x64) - 14.51.36247",
+        "microsoft visual cplusplus v14 redistributable"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "14.52.37029.0",
+      "lastKnownInstalledVersion": "14.51.36247.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:microsoft.vcredist.2015+.x86",
+      "id": "Microsoft.VCRedist.2015+.x86",
+      "name": "Microsoft Visual C++ v14 Redistributable (x86) - 14.51.36247",
+      "normalizedName": "microsoftvisualcplusplusv14redistributablex86145136247",
+      "matchNames": [
+        "microsoft visual c++ v14 redistributable (x86) - 14.51.36247",
+        "microsoft visual cplusplus v14 redistributable"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "14.52.37029.0",
+      "lastKnownInstalledVersion": "14.51.36247.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:microsoft.visualstudiocode",
+      "id": "Microsoft.VisualStudioCode",
+      "name": "Microsoft Visual Studio Code (User)",
+      "normalizedName": "microsoftvisualstudiocodeuser",
+      "matchNames": [
+        "microsoft visual studio code (user)"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "1.149.0",
+      "lastKnownInstalledVersion": "1.145.3",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:openjs.nodejs.lts",
+      "id": "OpenJS.NodeJS.LTS",
+      "name": "Node.js",
+      "normalizedName": "nodejs",
+      "matchNames": [
+        "node.js"
+      ],
+      "publisher": "OpenJS",
+      "availableVersion": "26.14.0",
+      "lastKnownInstalledVersion": "26.13.1",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:notepad++.notepad++",
+      "id": "Notepad++.Notepad++",
+      "name": "Notepad++ (32-bit x86)",
+      "normalizedName": "notepadplusplus32bitx86",
+      "matchNames": [
+        "notepad++ (32-bit x86)",
+        "notepadplusplus (32-bit x86)"
+      ],
+      "publisher": "Notepad++",
+      "availableVersion": "8.9.9.1",
+      "lastKnownInstalledVersion": "8.1.3",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:obsproject.obsstudio",
+      "id": "OBSProject.OBSStudio",
+      "name": "OBS Studio",
+      "normalizedName": "obsstudio",
+      "matchNames": [
+        "obs studio"
+      ],
+      "publisher": "OBSProject",
+      "availableVersion": "33.0.3",
+      "lastKnownInstalledVersion": "33.0.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:microsoft.outlook",
+      "id": "Microsoft.Outlook",
+      "name": "Outlook for Windows",
+      "normalizedName": "outlookforwindows",
+      "matchNames": [
+        "outlook for windows"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "1.2026.1026.100",
+      "lastKnownInstalledVersion": "1.2026.1013.100",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:python.launcher",
+      "id": "Python.Launcher",
+      "name": "Python Launcher",
+      "normalizedName": "pythonlauncher",
+      "matchNames": [
+        "python launcher"
+      ],
+      "publisher": "Python",
+      "availableVersion": "3.15.2",
+      "lastKnownInstalledVersion": "3.12.10",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:xnsoft.xnconvert",
+      "id": "XnSoft.XnConvert",
+      "name": "XnConvert 1.96.0",
+      "normalizedName": "xnconvert1960",
+      "matchNames": [
+        "xnconvert 1.96.0",
+        "xnconvert"
+      ],
+      "publisher": "XnSoft",
+      "availableVersion": "1.118.0.0",
+      "lastKnownInstalledVersion": "1.96.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:43:47.634Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 5
+    },
+    {
+      "uid": "sw:7zip.7zip",
+      "id": "7zip.7zip",
+      "name": "7-Zip 26.06 (x64 edition)",
+      "normalizedName": "7zip2606x64edition",
+      "matchNames": [
+        "7-zip 26.06 (x64 edition)",
+        "7-zip 26.06"
+      ],
+      "publisher": "7zip",
+      "availableVersion": "26.06.00.0",
+      "lastKnownInstalledVersion": "26.06.00.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:adobe.acrobat.pro",
+      "id": "Adobe.Acrobat.Pro",
+      "name": "Adobe Acrobat (64-bit)",
+      "normalizedName": "adobeacrobat64bit",
+      "matchNames": [
+        "adobe acrobat (64-bit)",
+        "adobe acrobat"
+      ],
+      "publisher": "Adobe",
+      "availableVersion": "26.003.22110",
+      "lastKnownInstalledVersion": "26.003.22110",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:adobe.creativecloud",
+      "id": "Adobe.CreativeCloud",
+      "name": "Adobe Creative Cloud",
+      "normalizedName": "adobecreativecloud",
+      "matchNames": [
+        "adobe creative cloud"
+      ],
+      "publisher": "Adobe",
+      "availableVersion": "6.11.0.478.6",
+      "lastKnownInstalledVersion": "6.11.0.478.6",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:google.antigravityide",
+      "id": "Google.AntigravityIDE",
+      "name": "Antigravity IDE (User)",
+      "normalizedName": "antigravityideuser",
+      "matchNames": [
+        "antigravity ide (user)"
+      ],
+      "publisher": "Google",
+      "availableVersion": "2.9.0",
+      "lastKnownInstalledVersion": "2.9.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.appinstaller",
+      "id": "Microsoft.AppInstaller",
+      "name": "App Installer",
+      "normalizedName": "appinstaller",
+      "matchNames": [
+        "app installer"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "1.29.380.0",
+      "lastKnownInstalledVersion": "1.29.380.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:axialis.iconworkshop",
+      "id": "Axialis.IconWorkshop",
+      "name": "Axialis IconWorkshop 6.96 (64-bit)",
+      "normalizedName": "axialisiconworkshop69664bit",
+      "matchNames": [
+        "axialis iconworkshop 6.96 (64-bit)",
+        "axialis iconworkshop 6.96"
+      ],
+      "publisher": "Axialis",
+      "availableVersion": "6.96",
+      "lastKnownInstalledVersion": "6.96",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:bitguardian.bitdriverupdater",
+      "id": "BitGuardian.BitDriverUpdater",
+      "name": "Bit Driver Updater",
+      "normalizedName": "bitdriverupdater",
+      "matchNames": [
+        "bit driver updater"
+      ],
+      "publisher": "BitGuardian",
+      "availableVersion": "1.0.0.20",
+      "lastKnownInstalledVersion": "1.0.0.20",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:tgrmnsoftware.bulkrenameutility",
+      "id": "TGRMNSoftware.BulkRenameUtility",
+      "name": "Bulk Rename Utility 4.1.0.1 (64-bit)",
+      "normalizedName": "bulkrenameutility410164bit",
+      "matchNames": [
+        "bulk rename utility 4.1.0.1 (64-bit)",
+        "bulk rename utility 4.1.0.1"
+      ],
+      "publisher": "TGRMNSoftware",
+      "availableVersion": "4.1.0.1",
+      "lastKnownInstalledVersion": "4.1.0.1",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:google.chromeremotedesktophost",
+      "id": "Google.ChromeRemoteDesktopHost",
+      "name": "Chrome Remote Desktop Host",
+      "normalizedName": "chromeremotedesktophost",
+      "matchNames": [
+        "chrome remote desktop host"
+      ],
+      "publisher": "Google",
+      "availableVersion": "157.0.8103.41",
+      "lastKnownInstalledVersion": "157.0.8103.41",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:anthropic.claude",
+      "id": "Anthropic.Claude",
+      "name": "Claude",
+      "normalizedName": "claude",
+      "matchNames": [
+        "claude"
+      ],
+      "publisher": "Anthropic",
+      "availableVersion": "18.19841.1.0",
+      "lastKnownInstalledVersion": "18.19841.1.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.365copilot",
+      "id": "Microsoft.365Copilot",
+      "name": "Copilot",
+      "normalizedName": "copilot",
+      "matchNames": [
+        "copilot"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "158.0.4370.45",
+      "lastKnownInstalledVersion": "158.0.4370.45",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:netsdk.s3browser",
+      "id": "Netsdk.S3Browser",
+      "name": "CS Browser version 13.6.9",
+      "normalizedName": "csbrowserversion1369",
+      "matchNames": [
+        "cs browser version 13.6.9",
+        "cs browser"
+      ],
+      "publisher": "Netsdk",
+      "availableVersion": "13.6.9",
+      "lastKnownInstalledVersion": "13.6.9",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:iobit.driverbooster",
+      "id": "IObit.DriverBooster",
+      "name": "Driver Booster 14",
+      "normalizedName": "driverbooster14",
+      "matchNames": [
+        "driver booster 14"
+      ],
+      "publisher": "IObit",
+      "availableVersion": "14.1.0.572",
+      "lastKnownInstalledVersion": "14.1.0.572",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:epson.eventmanager",
+      "id": "EPSON.EventManager",
+      "name": "Epson Event Manager",
+      "normalizedName": "epsoneventmanager",
+      "matchNames": [
+        "epson event manager"
+      ],
+      "publisher": "EPSON",
+      "availableVersion": "3.11.82",
+      "lastKnownInstalledVersion": "3.11.82",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:epson.photoplus",
+      "id": "EPSON.PhotoPlus",
+      "name": "Epson Photo+",
+      "normalizedName": "epsonphoto",
+      "matchNames": [
+        "epson photo+"
+      ],
+      "publisher": "EPSON",
+      "availableVersion": "4.0.4.0",
+      "lastKnownInstalledVersion": "4.0.4.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:epson.printerconnectionchecker",
+      "id": "EPSON.PrinterConnectionChecker",
+      "name": "Epson Printer Connection Checker",
+      "normalizedName": "epsonprinterconnectionchecker",
+      "matchNames": [
+        "epson printer connection checker"
+      ],
+      "publisher": "EPSON",
+      "availableVersion": "3.4.4.0",
+      "lastKnownInstalledVersion": "3.4.4.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:epson.softwareupdater",
+      "id": "EPSON.SoftwareUpdater",
+      "name": "Epson Software Updater",
+      "normalizedName": "epsonsoftwareupdater",
+      "matchNames": [
+        "epson software updater"
+      ],
+      "publisher": "EPSON",
+      "availableVersion": "5.2.0",
+      "lastKnownInstalledVersion": "5.2.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:epson.epsonnetprint",
+      "id": "EPSON.EpsonNetPrint",
+      "name": "EpsonNet Print",
+      "normalizedName": "epsonnetprint",
+      "matchNames": [
+        "epsonnet print"
+      ],
+      "publisher": "EPSON",
+      "availableVersion": "3.3.1.0",
+      "lastKnownInstalledVersion": "3.3.1.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:sztheory.exifcleaner",
+      "id": "szTheory.exifcleaner",
+      "name": "ExifCleaner 4.7.0",
+      "normalizedName": "exifcleaner470",
+      "matchNames": [
+        "exifcleaner 4.7.0",
+        "exifcleaner"
+      ],
+      "publisher": "szTheory",
+      "availableVersion": "4.7.0",
+      "lastKnownInstalledVersion": "4.7.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:figma.figmaagent",
+      "id": "Figma.FigmaAgent",
+      "name": "Figma Agent",
+      "normalizedName": "figmaagent",
+      "matchNames": [
+        "figma agent"
+      ],
+      "publisher": "Figma",
+      "availableVersion": "126.11.9",
+      "lastKnownInstalledVersion": "126.11.9",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:gimp.gimp",
+      "id": "GIMP.GIMP",
+      "name": "GIMP 3.2.6",
+      "normalizedName": "gimp326",
+      "matchNames": [
+        "gimp 3.2.6",
+        "gimp"
+      ],
+      "publisher": "GIMP",
+      "availableVersion": "3.2.6.0",
+      "lastKnownInstalledVersion": "3.2.6.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:github.githubdesktop",
+      "id": "GitHub.GitHubDesktop",
+      "name": "GitHub Desktop",
+      "normalizedName": "githubdesktop",
+      "matchNames": [
+        "github desktop"
+      ],
+      "publisher": "GitHub",
+      "availableVersion": "3.7.1",
+      "lastKnownInstalledVersion": "3.7.1",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:google.cloudsdk",
+      "id": "Google.CloudSDK",
+      "name": "Google Cloud SDK",
+      "normalizedName": "googlecloudsdk",
+      "matchNames": [
+        "google cloud sdk"
+      ],
+      "publisher": "Google",
+      "availableVersion": "594.0.1",
+      "lastKnownInstalledVersion": "",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:jrsoftware.innosetup.7",
+      "id": "JRSoftware.InnoSetup.7",
+      "name": "Inno Setup 7.1.1",
+      "normalizedName": "innosetup711",
+      "matchNames": [
+        "inno setup 7.1.1",
+        "inno setup"
+      ],
+      "publisher": "JRSoftware",
+      "availableVersion": "7.1.1",
+      "lastKnownInstalledVersion": "7.1.1",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:jrsoftware.innosetup",
+      "id": "JRSoftware.InnoSetup",
+      "name": "Inno Setup version 6.7.3",
+      "normalizedName": "innosetupversion673",
+      "matchNames": [
+        "inno setup version 6.7.3",
+        "inno setup"
+      ],
+      "publisher": "JRSoftware",
+      "availableVersion": "6.7.3",
+      "lastKnownInstalledVersion": "6.7.3",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.dotnet.native.runtime",
+      "id": "Microsoft.DotNet.Native.Runtime",
+      "name": "Microsoft .Net Native Runtime Package 2.2",
+      "normalizedName": "microsoftnetnativeruntimepackage22",
+      "matchNames": [
+        "microsoft .net native runtime package 2.2",
+        "microsoft .net native runtime package"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "2.2.28604.0",
+      "lastKnownInstalledVersion": "2.2.28604.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 12
+    },
+    {
+      "uid": "sw:microsoft.edge",
+      "id": "Microsoft.Edge",
+      "name": "Microsoft Edge",
+      "normalizedName": "microsoftedge",
+      "matchNames": [
+        "microsoft edge"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "158.0.4370.45",
+      "lastKnownInstalledVersion": "158.0.4370.45",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.onedrive",
+      "id": "Microsoft.OneDrive",
+      "name": "Microsoft OneDrive",
+      "normalizedName": "microsoftonedrive",
+      "matchNames": [
+        "microsoft onedrive"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "26.212.1029.0006",
+      "lastKnownInstalledVersion": "26.212.1029.0006",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.teams",
+      "id": "Microsoft.Teams",
+      "name": "Microsoft Teams",
+      "normalizedName": "microsoftteams",
+      "matchNames": [
+        "microsoft teams"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "26304.1207.5384.858",
+      "lastKnownInstalledVersion": "26304.1207.5384.858",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.vclibs.desktop.14",
+      "id": "Microsoft.VCLibs.Desktop.14",
+      "name": "Microsoft Visual C++ 2015 UWP Desktop Runtime Package",
+      "normalizedName": "microsoftvisualcplusplus2015uwpdesktopruntimepackage",
+      "matchNames": [
+        "microsoft visual c++ 2015 uwp desktop runtime package",
+        "microsoft visual cplusplus 2015 uwp desktop runtime package"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "14.0.33728.0",
+      "lastKnownInstalledVersion": "14.0.33728.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 12
+    },
+    {
+      "uid": "sw:microsoft.vclibs.14",
+      "id": "Microsoft.VCLibs.14",
+      "name": "Microsoft Visual C++ 2015 UWP Runtime Package",
+      "normalizedName": "microsoftvisualcplusplus2015uwpruntimepackage",
+      "matchNames": [
+        "microsoft visual c++ 2015 uwp runtime package",
+        "microsoft visual cplusplus 2015 uwp runtime package"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "14.0.33519.0",
+      "lastKnownInstalledVersion": "14.0.33519.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 12
+    },
+    {
+      "uid": "sw:microsoft.ui.xaml.2.5",
+      "id": "Microsoft.UI.Xaml.2.5",
+      "name": "Microsoft.UI.Xaml.2.5",
+      "normalizedName": "microsoftuixaml25",
+      "matchNames": [
+        "microsoft.ui.xaml.2.5"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "2.52012.2002.0",
+      "lastKnownInstalledVersion": "2.52012.2002.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.ui.xaml.2.8",
+      "id": "Microsoft.UI.Xaml.2.8",
+      "name": "Microsoft.UI.Xaml.2.8",
+      "normalizedName": "microsoftuixaml28",
+      "matchNames": [
+        "microsoft.ui.xaml.2.8"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "8.2511.26001.0",
+      "lastKnownInstalledVersion": "8.2501.31001.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 17
+    },
+    {
+      "uid": "sw:mozilla.firefox",
+      "id": "Mozilla.Firefox",
+      "name": "Mozilla Firefox (x64 en-US)",
+      "normalizedName": "mozillafirefoxx64enus",
+      "matchNames": [
+        "mozilla firefox (x64 en-us)"
+      ],
+      "publisher": "Mozilla",
+      "availableVersion": "161.0",
+      "lastKnownInstalledVersion": "161.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.msxml.4",
+      "id": "Microsoft.MSXML.4",
+      "name": "MSXML 4.0 SP3 Parser (KB2758694)",
+      "normalizedName": "msxml40sp3parserkb2758694",
+      "matchNames": [
+        "msxml 4.0 sp3 parser (kb2758694)",
+        "msxml 4.0 sp3 parser ()"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "4.30.2117.0",
+      "lastKnownInstalledVersion": "4.30.2117.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:python.python.3.12",
+      "id": "Python.Python.3.12",
+      "name": "Python 3.12.10 (64-bit)",
+      "normalizedName": "python3121064bit",
+      "matchNames": [
+        "python 3.12.10 (64-bit)",
+        "python 3.12.10"
+      ],
+      "publisher": "Python",
+      "availableVersion": "3.12.10",
+      "lastKnownInstalledVersion": "3.12.10",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:synology.chatclient",
+      "id": "Synology.ChatClient",
+      "name": "Synology Chat 1.2.5-240",
+      "normalizedName": "synologychat125240",
+      "matchNames": [
+        "synology chat 1.2.5-240",
+        "synology chat"
+      ],
+      "publisher": "Synology",
+      "availableVersion": "1.2.5-240",
+      "lastKnownInstalledVersion": "1.2.5-240",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:tortoisesvn.tortoisesvn",
+      "id": "TortoiseSVN.TortoiseSVN",
+      "name": "TortoiseSVN 1.15.0.29830 (64 bit)",
+      "normalizedName": "tortoisesvn11502983064bit",
+      "matchNames": [
+        "tortoisesvn 1.15.0.29830 (64 bit)"
+      ],
+      "publisher": "TortoiseSVN",
+      "availableVersion": "1.15.0.29830",
+      "lastKnownInstalledVersion": "1.15.0.29830",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:videolan.vlc",
+      "id": "VideoLAN.VLC",
+      "name": "VLC media player",
+      "normalizedName": "vlcmediaplayer",
+      "matchNames": [
+        "vlc media player"
+      ],
+      "publisher": "VideoLAN",
+      "availableVersion": "3.0.24",
+      "lastKnownInstalledVersion": "3.0.24",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.windowsterminal",
+      "id": "Microsoft.WindowsTerminal",
+      "name": "Windows Terminal",
+      "normalizedName": "windowsterminal",
+      "matchNames": [
+        "windows terminal"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "1.25.3131.0",
+      "lastKnownInstalledVersion": "1.25.3131.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:microsoft.windowsappruntime.1.7",
+      "id": "Microsoft.WindowsAppRuntime.1.7",
+      "name": "WindowsAppRuntime.1.7",
+      "normalizedName": "windowsappruntime17",
+      "matchNames": [
+        "windowsappruntime.1.7"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "1.7.9",
+      "lastKnownInstalledVersion": "1.7.9",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 12
+    },
+    {
+      "uid": "sw:microsoft.windowsappruntime.1.8",
+      "id": "Microsoft.WindowsAppRuntime.1.8",
+      "name": "WindowsAppRuntime.1.8",
+      "normalizedName": "windowsappruntime18",
+      "matchNames": [
+        "windowsappruntime.1.8"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "1.8.12",
+      "lastKnownInstalledVersion": "1.8.12",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 12
+    },
+    {
+      "uid": "sw:microsoft.windowsappruntime.2",
+      "id": "Microsoft.WindowsAppRuntime.2",
+      "name": "WindowsAppRuntime.2",
+      "normalizedName": "windowsappruntime2",
+      "matchNames": [
+        "windowsappruntime.2"
+      ],
+      "publisher": "Microsoft",
+      "availableVersion": "2.7.0.0",
+      "lastKnownInstalledVersion": "2.6.5.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 17
+    },
+    {
+      "uid": "sw:rarlab.winrar",
+      "id": "RARLab.WinRAR",
+      "name": "WinRAR 7.23 (64-bit)",
+      "normalizedName": "winrar72364bit",
+      "matchNames": [
+        "winrar 7.23 (64-bit)",
+        "winrar 7.23"
+      ],
+      "publisher": "RARLab",
+      "availableVersion": "7.23.0",
+      "lastKnownInstalledVersion": "7.23.0",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    },
+    {
+      "uid": "sw:zoom.zoom",
+      "id": "Zoom.Zoom",
+      "name": "Zoom Workplace (64-bit)",
+      "normalizedName": "zoomworkplace64bit",
+      "matchNames": [
+        "zoom workplace (64-bit)",
+        "zoom workplace"
+      ],
+      "publisher": "Zoom",
+      "availableVersion": "7.2.51704",
+      "lastKnownInstalledVersion": "7.2.51704",
+      "details": "",
+      "source": "UpdatePilot Live Database",
+      "upstreamSource": "winget",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-03T05:28:39.252Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.134Z",
+      "seenCount": 7
+    }
+  ],
+  "windows": [
+    {
+      "uid": "wu:1097c8d8-a95f-486e-ae40-d24dcc14df4d",
+      "key": "wu:1097c8d8-a95f-486e-ae40-d24dcc14df4d:200",
+      "id": "1097c8d8-a95f-486e-ae40-d24dcc14df4d",
+      "kbId": "KB2267602",
+      "baseName": "security intelligence update for microsoft defender antivirus - - current channel (broad)",
+      "name": "Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.463.570.0) - Current Channel (Broad)",
+      "category": "windows",
+      "details": "KB2267602",
+      "availableVersion": "1.463.570.0",
+      "revisionNumber": 200,
+      "source": "Microsoft Windows Update",
+      "isSeed": false,
+      "firstSeenAt": "2026-12-02T13:35:04.990Z",
+      "lastUpdatedAt": "2026-12-03T06:42:49.137Z",
+      "seenCount": 2,
+      "osTag": "generic",
+      "arch": ""
+    }
+  ]
+}

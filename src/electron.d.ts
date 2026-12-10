@@ -63,6 +63,17 @@ export interface SchedulerSettings {
   autoInstall: boolean
 }
 
+export interface LiveCatalogSettings {
+  enabled: boolean
+  apiUrl: string
+  readKey: string
+  writeKey: string
+  permissions: {
+    read: boolean
+    write: boolean
+  }
+}
+
 export interface AppSettings {
   theme: string
   customColor?: string
@@ -77,6 +88,7 @@ export interface AppSettings {
   ignoredItems: IgnoredItem[]
   proxy: ProxySettings
   scheduler: SchedulerSettings
+  liveCatalog?: LiveCatalogSettings
 }
 
 export interface AppUpdateInfo {
@@ -104,8 +116,58 @@ export interface UpgradeScanResult {
   warnings: string[]
   scannedAt?: string
   scannedCategories?: ScanCategories
+  dbSummary?: {
+    appsSource: 'local-db' | 'global-server' | 'none'
+    driversSource: 'local-db' | 'global-server' | 'none'
+    windowsSource: 'local-db' | 'global-server' | 'none'
+    learnedDriversAdded: number
+    learnedSoftwareAdded: number
+    learnedWindowsAdded: number
+    liveOnline?: boolean
+  }
   error?: string
   cancelled?: boolean
+}
+
+export interface CatalogStats {
+  schemaVersion: number
+  dbFilePath: string
+  updatedAt: string
+  lastGlobalSyncAt: string | null
+  totalDrivers: number
+  totalSoftware: number
+  totalWindows: number
+  learnedDrivers: number
+  learnedSoftware: number
+  learnedWindows: number
+  pendingQueueCount?: number
+  liveStatus?: {
+    online: boolean
+    endpoint: string
+    canRead: boolean
+    canWrite: boolean
+    lastReadAt: string | null
+    lastWriteAt: string | null
+    lastError: string | null
+    remoteTotals?: { drivers?: number; software?: number; windows?: number } | null
+    lastWriteAdded?: number
+  }
+  liveConfig?: LiveCatalogSettings
+  recentLearnedDrivers: Array<{
+    id: string
+    name: string
+    vendor: string
+    availableVersion: string
+    source: string
+    lastUpdatedAt: string
+  }>
+  recentLearnedSoftware: Array<{
+    id: string
+    name: string
+    publisher: string
+    availableVersion: string
+    lastUpdatedAt: string
+  }>
 }
 
 export interface SavedScanResult {
@@ -530,7 +592,10 @@ declare global {
       onOpenMarketingModal: (callback: () => void) => () => void
       onCheckTrayPromo: (callback: () => void) => () => void
       onNavigateScreen: (callback: (data: { screen: string; tab?: string }) => void) => () => void
-      scanAvailableUpdates: (categories: ScanCategories) => Promise<UpgradeScanResult>
+      scanAvailableUpdates: (categories: ScanCategories, options?: { forceGlobalSync?: boolean }) => Promise<UpgradeScanResult>
+      getCatalogStats: () => Promise<CatalogStats>
+      syncLiveCatalog: () => Promise<{ success: boolean; online?: boolean; fetched?: { drivers: number; software: number; windows: number }; stats?: CatalogStats; error?: string }>
+      clearLearnedCatalog: () => Promise<CatalogStats>
       cancelScan: () => Promise<boolean>
       onScanProgress: (callback: (progress: ScanProgress) => void) => () => void
       installSelectedUpdates: (keys: string[]) => Promise<InstallCommandResult>

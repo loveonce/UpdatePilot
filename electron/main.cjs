@@ -22,11 +22,25 @@ process.on('unhandledRejection', (reason) => {
 })
 
 debugLog('App initialized, pid:', process.pid, 'argv:', JSON.stringify(process.argv))
-const { scanAvailableUpgrades } = require('./winget.cjs')
+const { scanAvailableUpgrades, scanWingetCatalogEntries } = require('./winget.cjs')
 const { scanWindowsUpdates } = require('./windows-update.cjs')
 const { installWingetUpdate, installWindowsUpdates } = require('./install-updates.cjs')
 const { scanOemDriverDatabase, installOemDriver } = require('./oem-driver-db.cjs')
 const { scanGameComponents } = require('./game-components.cjs')
+const {
+  initLocalCatalogDb,
+  setLiveCatalogConfig,
+  getLiveCatalogConfig,
+  syncReadFromLiveCatalog,
+  queryLocalCatalogFirst,
+  upsertDriversToLocalDb,
+  upsertSoftwareToLocalDb,
+  upsertWindowsUpdatesToLocalDb,
+  recordCategoryGlobalSync,
+  markUpdatesResolvedInDb,
+  getCatalogStats,
+  clearLearnedCatalog,
+} = require('./local-catalog-db.cjs')
 const { checkAppUpdate, downloadAppUpdate, installAppUpdate } = require('./app-updater.cjs')
 const { getAppUrls, saveAppUrls, openAppUrl } = require('./app-urls.cjs')
 const {
@@ -197,6 +211,7 @@ const defaultSettings = {
     notifyOnUpdate: true,
     autoInstall: false,
   },
+  liveCatalog: getLiveCatalogConfig(),
 }
 
 function validateSettings(settings) {
@@ -273,6 +288,24 @@ function validateSettings(settings) {
     autoInstall: typeof settings.scheduler?.autoInstall === 'boolean' ? settings.scheduler.autoInstall : false,
   }
 
+  const brandLiveDefaults = getLiveCatalogConfig()
+  const liveCatalog = {
+    enabled: typeof settings.liveCatalog?.enabled === 'boolean' ? settings.liveCatalog.enabled : brandLiveDefaults.enabled,
+    apiUrl: typeof settings.liveCatalog?.apiUrl === 'string' && settings.liveCatalog.apiUrl.trim()
+      ? settings.liveCatalog.apiUrl.trim()
+      : brandLiveDefaults.apiUrl,
+    readKey: typeof settings.liveCatalog?.readKey === 'string' && settings.liveCatalog.readKey.trim()
+      ? settings.liveCatalog.readKey.trim()
+      : brandLiveDefaults.readKey,
+    writeKey: typeof settings.liveCatalog?.writeKey === 'string' && settings.liveCatalog.writeKey.trim()
+      ? settings.liveCatalog.writeKey.trim()
+      : brandLiveDefaults.writeKey,
+    permissions: {
+      read: settings.liveCatalog?.permissions?.read !== false,
+      write: settings.liveCatalog?.permissions?.write !== false,
+    },
+  }
+
   return {
     theme,
     customColor,
@@ -287,6 +320,7 @@ function validateSettings(settings) {
     ignoredItems,
     proxy,
     scheduler,
+    liveCatalog,
   }
 }
 
@@ -487,6 +521,9 @@ async function readSettings() {
     if (settings.driverSettings?.backupFolder) {
       await fs.mkdir(settings.driverSettings.backupFolder, { recursive: true }).catch(() => {})
     }
+    if (settings.liveCatalog) {
+      setLiveCatalogConfig(settings.liveCatalog)
+    }
     return settings
   } catch (error) {
     if (error.code === 'ENOENT') {
@@ -509,6 +546,7 @@ ipcMain.handle('update-pilot:save-settings', async (_event, settings) => {
     await fs.mkdir(validated.driverSettings.backupFolder, { recursive: true }).catch(() => {})
   }
   await writeJsonFile(settingsPath(), validated)
+  setLiveCatalogConfig(validated.liveCatalog)
   applyProxySettings(validated.proxy).catch(() => {})
   return validated
 })
@@ -1023,7 +1061,7 @@ ipcMain.handle('update-pilot:get-last-scan', async () => {
   }
 })
 
-ipcMain.handle('update-pilot:scan-available-updates', async (event, requestedCategories) => {
+ipcMain.handle('update-pilot:scan-available-updates', async (event, requestedCategories, options = {}) => {
   let scannedCategories
   try {
     scannedCategories = validateSettings({
@@ -1034,11 +1072,50 @@ ipcMain.handle('update-pilot:scan-available-updates', async (event, requestedCat
     return { updates: [], warnings: [], error: error.message }
   }
 
+  const forceGlobalSync = Boolean(options?.forceGlobalSync)
   const senderId = event.sender.id
   const controller = new AbortController()
   activeScans.set(senderId, controller)
   const updates = []
   const warnings = []
+  const existingKeys = new Set()
+  const existingIds = new Set()
+  const existingHwids = new Set()
+  const existingAppNames = new Set()
+
+  const dbSummary = {
+    appsSource: 'local-db',
+    driversSource: 'local-db',
+    windowsSource: 'local-db',
+    learnedDriversAdded: 0,
+    learnedSoftwareAdded: 0,
+    learnedWindowsAdded: 0,
+  }
+
+  const pushUniqueUpdate = (item) => {
+    if (!item || !item.key) return false
+    const lowerKey = String(item.key).toLowerCase()
+    const lowerId = item.id ? String(item.id).toLowerCase() : ''
+    const lowerHwid = item.hardwareId ? String(item.hardwareId).toLowerCase().trim() : ''
+    const normAppName = !lowerId && item.category === 'apps' && item.name
+      ? String(item.name).toLowerCase().replace(/[^a-z0-9]/g, '')
+      : ''
+
+    if (existingKeys.has(lowerKey)) return false
+    if (lowerId && existingIds.has(lowerId)) return false
+    if (normAppName && existingAppNames.has(normAppName)) return false
+    if (!item.isMissingDriver && !item.isGameDriver && lowerHwid && existingHwids.has(lowerHwid)) return false
+
+    updates.push(item)
+    existingKeys.add(lowerKey)
+    if (lowerId) existingIds.add(lowerId)
+    if (normAppName) existingAppNames.add(normAppName)
+    if (!item.isMissingDriver && !item.isGameDriver && lowerHwid) {
+      existingHwids.add(lowerHwid)
+    }
+    return true
+  }
+
   const notify = (progress) => {
     if (!event.sender.isDestroyed()) {
       event.sender.send('update-pilot:scan-progress', progress)
@@ -1046,13 +1123,59 @@ ipcMain.handle('update-pilot:scan-available-updates', async (event, requestedCat
   }
 
   try {
-    // 1. Scan Apps (lightweight & fast)
+    // 0. Sync with Live Server Database (Read Permission) & Check Our Catalog FIRST
+    try {
+      const currentSettings = await readSettings()
+      if (currentSettings?.liveCatalog) setLiveCatalogConfig(currentSettings.liveCatalog)
+    } catch {}
+    await initLocalCatalogDb(app.getPath('userData')).catch(() => {})
+    const localDbScan = await queryLocalCatalogFirst(scannedCategories)
+    const preloadedHardware = localDbScan.preloadedHardware
+    dbSummary.liveOnline = Boolean(localDbScan.liveOnline)
+
+    // 1. Software Scan (Check Local DB First -> Fallback to Live Global WinGet Server if empty/forced)
     if (scannedCategories.apps && !controller.signal.aborted) {
-      notify({ stage: 'apps', status: 'started' })
+      notify({ stage: 'apps', status: 'started', source: 'local-db' })
       try {
-        const apps = await scanAvailableUpgrades(controller.signal)
-        notify({ stage: 'apps', status: 'complete', count: apps.length })
-        updates.push(...apps)
+        const localApps = Array.isArray(localDbScan.localApps) ? localDbScan.localApps : []
+
+        if (localApps.length > 0 && localDbScan.hasFreshSoftwareSync && !forceGlobalSync) {
+          dbSummary.appsSource = 'local-db'
+          for (const appItem of localApps) {
+            pushUniqueUpdate(appItem)
+          }
+          notify({ stage: 'apps', status: 'complete', count: localApps.length, source: 'local-db' })
+        } else {
+          // Database empty, stale, or user requested global sync -> query live global WinGet server
+          // Collect BOTH upgradable apps (winget upgrade) AND all installed WinGet packages (winget list)
+          // so UpdatePilot's database stays comprehensive for future scans and all users.
+          dbSummary.appsSource = 'global-server'
+          const [globalApps, wingetCatalogApps] = await Promise.all([
+            scanAvailableUpgrades(controller.signal),
+            scanWingetCatalogEntries(controller.signal).catch(() => []),
+          ])
+          const catalogPayload = [
+            ...(Array.isArray(wingetCatalogApps) ? wingetCatalogApps : []),
+            ...(Array.isArray(globalApps) ? globalApps : []),
+          ]
+          if (catalogPayload.length > 0) {
+            const upsertRes = await upsertSoftwareToLocalDb(catalogPayload).catch(() => ({ addedCount: 0, updatedCount: 0 }))
+            dbSummary.learnedSoftwareAdded += (upsertRes.addedCount || 0) + (upsertRes.updatedCount || 0)
+          } else {
+            await recordCategoryGlobalSync({ software: true }).catch(() => {})
+          }
+          if (Array.isArray(globalApps) && globalApps.length > 0) {
+            for (const appItem of globalApps) {
+              pushUniqueUpdate({ ...appItem, fromGlobalServer: true })
+            }
+          } else {
+            for (const appItem of localApps) {
+              pushUniqueUpdate(appItem)
+            }
+          }
+          const finalAppCount = updates.filter((u) => u.category === 'apps').length
+          notify({ stage: 'apps', status: 'complete', count: finalAppCount, source: 'global-server' })
+        }
       } catch (err) {
         debugLog('Apps scan error:', err?.message || err)
         notify({ stage: 'apps', status: 'complete', count: 0 })
@@ -1060,73 +1183,123 @@ ipcMain.handle('update-pilot:scan-available-updates', async (event, requestedCat
     }
 
     if (controller.signal.aborted) return { updates: [], warnings: [], cancelled: true }
+    await new Promise((r) => setTimeout(r, 150))
 
-    // Yield breather so system UI and main thread remain 100% responsive
-    await new Promise((r) => setTimeout(r, 200))
-
-    // 2. Scan Windows Updates & Drivers via COM
-    if ((scannedCategories.windows || scannedCategories.drivers) && !controller.signal.aborted) {
+    // 2. Check Local Driver & Windows Catalog FIRST (Bundled OEM Catalog + Learned Drivers + Game Runtimes)
+    const shouldScanDrivers = Boolean(scannedCategories.drivers || scannedCategories.gameDrivers !== false || scannedCategories.missingDrivers !== false)
+    let oemDrivers = []
+    let gameComponents = []
+    if (shouldScanDrivers && !controller.signal.aborted) {
       try {
-        const winUpdates = await scanWindowsUpdates((progress) => {
-          if (scannedCategories[progress.stage]) notify(progress)
-        }, controller.signal)
-        updates.push(...winUpdates.filter((update) => scannedCategories[update.category]))
+        oemDrivers = await scanOemDriverDatabase(preloadedHardware)
+        gameComponents = scannedCategories.gameDrivers !== false ? await scanGameComponents() : []
       } catch (err) {
-        debugLog('Windows updates scan error:', err?.message || err)
+        debugLog('Local OEM Driver DB scan error:', err?.message || err)
+      }
+    }
+
+    const localLearnedDrivers = Array.isArray(localDbScan.localLearnedDrivers) ? localDbScan.localLearnedDrivers : []
+    const localWindows = Array.isArray(localDbScan.localWindows) ? localDbScan.localWindows : []
+
+    const localHardwareDrivers = [
+      ...localLearnedDrivers.filter((d) => !d.isMissingDriver && !d.isGameDriver && !d.isGameReady),
+      ...(Array.isArray(oemDrivers) ? oemDrivers.filter((d) => !d.isMissingDriver && !d.isGameDriver && !d.isGameReady) : []),
+    ]
+
+    const needGlobalDrivers = Boolean(scannedCategories.drivers && (!localDbScan.hasFreshDriversSync || localHardwareDrivers.length === 0))
+    const needGlobalWindows = Boolean(scannedCategories.windows && (!localDbScan.hasFreshWindowsSync || localWindows.length === 0))
+
+    // 3. Global Live Server (Microsoft Windows Update COM) ONLY if local DB is empty/stale for requested Windows/Drivers or forceGlobalSync
+    let globalWinUpdates = []
+    if ((scannedCategories.windows || scannedCategories.drivers) && !controller.signal.aborted) {
+      if (forceGlobalSync || needGlobalDrivers || needGlobalWindows) {
+        if (scannedCategories.windows) dbSummary.windowsSource = 'global-server'
+        if (scannedCategories.drivers) dbSummary.driversSource = 'global-server'
+        try {
+          globalWinUpdates = await scanWindowsUpdates((progress) => {
+            if (progress.stage === 'windows' && scannedCategories.windows) {
+              notify({ ...progress, source: 'global-server' })
+            }
+          }, controller.signal)
+
+          const globalWin = globalWinUpdates.filter((u) => u.category === 'windows')
+          const globalDrv = globalWinUpdates.filter((u) => u.category === 'drivers')
+
+          // Auto-learn & upsert ALL discovered Windows updates & drivers into UpdatePilot's own DB (no duplicates!)
+          if (globalDrv.length > 0) {
+            const drvRes = await upsertDriversToLocalDb(globalDrv).catch(() => ({ addedCount: 0, updatedCount: 0 }))
+            dbSummary.learnedDriversAdded += (drvRes.addedCount || 0) + (drvRes.updatedCount || 0)
+          }
+          if (globalWin.length > 0) {
+            const winRes = await upsertWindowsUpdatesToLocalDb(globalWin).catch(() => ({ addedCount: 0, updatedCount: 0 }))
+            dbSummary.learnedWindowsAdded += (winRes.addedCount || 0) + (winRes.updatedCount || 0)
+          }
+          await recordCategoryGlobalSync({
+            drivers: Boolean(scannedCategories.drivers),
+            windows: Boolean(scannedCategories.windows),
+          }).catch(() => {})
+
+          if (scannedCategories.windows) {
+            for (const wu of globalWin) pushUniqueUpdate(wu)
+            if (localWindows.length > 0) {
+              for (const wu of localWindows) pushUniqueUpdate(wu)
+            }
+            notify({ stage: 'windows', status: 'complete', count: updates.filter((u) => u.category === 'windows').length, source: 'global-server' })
+          }
+          if (scannedCategories.drivers) {
+            for (const gd of globalDrv) pushUniqueUpdate(gd)
+          }
+        } catch (err) {
+          debugLog('Windows updates global scan error:', err?.message || err)
+          if (scannedCategories.windows) {
+            for (const wu of localWindows) pushUniqueUpdate(wu)
+            notify({ stage: 'windows', status: 'complete', count: updates.filter((u) => u.category === 'windows').length, source: 'local-db' })
+          }
+        }
+      } else {
+        // Local DB already had matches! Serve directly from UpdatePilot's DB without hitting external servers
+        if (scannedCategories.windows) {
+          notify({ stage: 'windows', status: 'started', source: 'local-db' })
+          for (const wu of localWindows) pushUniqueUpdate(wu)
+          notify({ stage: 'windows', status: 'complete', count: updates.filter((u) => u.category === 'windows').length, source: 'local-db' })
+        }
       }
     }
 
     if (controller.signal.aborted) return { updates: [], warnings: [], cancelled: true }
 
-    // Yield breather
-    await new Promise((r) => setTimeout(r, 200))
+    // 4. Merge Local Learned Drivers, OEM Database Drivers, Missing Devices, and Game Drivers
+    if (shouldScanDrivers && !controller.signal.aborted) {
+      notify({ stage: 'drivers', status: 'started', source: dbSummary.driversSource })
 
-    // 3. Scan OEM Hardware Driver Database & Essential Game Runtimes
-    const shouldScanOem = Boolean(scannedCategories.drivers || scannedCategories.gameDrivers !== false || scannedCategories.missingDrivers !== false)
-    if (shouldScanOem && !controller.signal.aborted) {
-      notify({ stage: 'drivers', status: 'started' })
-      try {
-        const oemDrivers = await scanOemDriverDatabase()
-        const missingDriversList = Array.isArray(oemDrivers) ? oemDrivers.filter(d => d.isMissingDriver) : []
-        const regularDriversList = Array.isArray(oemDrivers) ? oemDrivers.filter(d => !d.isMissingDriver && !d.isGameDriver && !d.isGameReady) : []
-        const hwGameDriversList = Array.isArray(oemDrivers) ? oemDrivers.filter(d => (d.isGameDriver || d.isGameReady) && !d.isMissingDriver) : []
+      const allLocalAndOemDrivers = [
+        ...localLearnedDrivers,
+        ...(Array.isArray(oemDrivers) ? oemDrivers : []),
+        ...(Array.isArray(gameComponents) ? gameComponents : []),
+      ]
 
-        notify({ stage: 'drivers', status: 'complete', count: regularDriversList.length })
-
-        // Stage 4: Game Runtimes & Game Drivers
-        notify({ stage: 'gameDrivers', status: 'started' })
-        const gameComponents = await scanGameComponents()
-        const totalGameDrivers = hwGameDriversList.length + (Array.isArray(gameComponents) ? gameComponents.length : 0)
-        notify({ stage: 'gameDrivers', status: 'complete', count: totalGameDrivers })
-
-        // Stage 5: Missing Problem Devices
-        notify({ stage: 'missingDrivers', status: 'started' })
-        notify({ stage: 'missingDrivers', status: 'complete', count: missingDriversList.length })
-
-        const allDrivers = [...(Array.isArray(oemDrivers) ? oemDrivers : []), ...(Array.isArray(gameComponents) ? gameComponents : [])]
-        if (Array.isArray(allDrivers)) {
-          const existingKeys = new Set(updates.map((u) => u.key.toLowerCase()))
-          const existingHwids = new Set(updates.map((u) => (u.hardwareId || '').toLowerCase()).filter(Boolean))
-          for (const oemDrv of allDrivers) {
-            // Apply category filters
-            if (oemDrv.isMissingDriver && scannedCategories.missingDrivers === false) continue
-            if ((oemDrv.isGameDriver || oemDrv.isGameReady) && !oemDrv.isMissingDriver && scannedCategories.gameDrivers === false) continue
-            if (!oemDrv.isMissingDriver && !oemDrv.isGameDriver && !oemDrv.isGameReady && scannedCategories.drivers === false) continue
-
-            if (!existingKeys.has(oemDrv.key.toLowerCase())) {
-              if (oemDrv.isMissingDriver || oemDrv.isGameDriver || !oemDrv.hardwareId || !existingHwids.has(oemDrv.hardwareId.toLowerCase())) {
-                updates.push(oemDrv)
-                existingKeys.add(oemDrv.key.toLowerCase())
-                if (oemDrv.hardwareId && !oemDrv.isMissingDriver && !oemDrv.isGameDriver) {
-                  existingHwids.add(oemDrv.hardwareId.toLowerCase())
-                }
-              }
-            }
-          }
-        }
-      } catch (err) {
-        debugLog('OEM Driver DB scan error:', err)
+      // Persist newly discovered OEM missing/hardware drivers cleanly into learned DB
+      const persistableOemMatches = (Array.isArray(oemDrivers) ? oemDrivers : []).filter((d) => !d.isMissingDriver || d.vendorId !== 'OEM')
+      if (persistableOemMatches.length > 0) {
+        await upsertDriversToLocalDb(persistableOemMatches).catch(() => {})
       }
+
+      for (const drv of allLocalAndOemDrivers) {
+        if (drv.isMissingDriver && scannedCategories.missingDrivers === false) continue
+        if ((drv.isGameDriver || drv.isGameReady) && !drv.isMissingDriver && scannedCategories.gameDrivers === false) continue
+        if (!drv.isMissingDriver && !drv.isGameDriver && !drv.isGameReady && scannedCategories.drivers === false) continue
+        pushUniqueUpdate(drv)
+      }
+
+      const regularDriversCount = updates.filter((u) => u.category === 'drivers' && !u.isMissingDriver && !u.isGameDriver && !u.isGameReady).length
+      const gameDriversCount = updates.filter((u) => (u.isGameDriver || u.isGameReady) && !u.isMissingDriver).length
+      const missingDriversCount = updates.filter((u) => u.isMissingDriver).length
+
+      notify({ stage: 'drivers', status: 'complete', count: regularDriversCount, source: dbSummary.driversSource })
+      notify({ stage: 'gameDrivers', status: 'started' })
+      notify({ stage: 'gameDrivers', status: 'complete', count: gameDriversCount })
+      notify({ stage: 'missingDrivers', status: 'started' })
+      notify({ stage: 'missingDrivers', status: 'complete', count: missingDriversCount })
     }
 
     if (controller.signal.aborted) return { updates: [], warnings: [], cancelled: true }
@@ -1143,7 +1316,7 @@ ipcMain.handle('update-pilot:scan-available-updates', async (event, requestedCat
     } catch {}
 
     const scannedAt = new Date().toISOString()
-    const result = { updates: finalUpdates, warnings, scannedAt, scannedCategories }
+    const result = { updates: finalUpdates, warnings, scannedAt, scannedCategories, dbSummary }
     try {
       await saveLastScan({ ...result, installable: true })
     } catch {
@@ -1153,6 +1326,30 @@ ipcMain.handle('update-pilot:scan-available-updates', async (event, requestedCat
   } finally {
     if (activeScans.get(senderId) === controller) activeScans.delete(senderId)
   }
+})
+
+ipcMain.handle('update-pilot:get-catalog-stats', async () => {
+  try {
+    const s = await readSettings()
+    if (s?.liveCatalog) setLiveCatalogConfig(s.liveCatalog)
+  } catch {}
+  await initLocalCatalogDb(app.getPath('userData')).catch(() => {})
+  return getCatalogStats()
+})
+
+ipcMain.handle('update-pilot:sync-live-catalog', async () => {
+  try {
+    const s = await readSettings()
+    if (s?.liveCatalog) setLiveCatalogConfig(s.liveCatalog)
+  } catch {}
+  await initLocalCatalogDb(app.getPath('userData')).catch(() => {})
+  const syncRes = await syncReadFromLiveCatalog()
+  return { ...syncRes, stats: getCatalogStats() }
+})
+
+ipcMain.handle('update-pilot:clear-learned-catalog', async () => {
+  await initLocalCatalogDb(app.getPath('userData')).catch(() => {})
+  return clearLearnedCatalog()
 })
 
 ipcMain.handle('update-pilot:cancel-scan', (event) => {
@@ -1375,6 +1572,10 @@ ipcMain.handle('update-pilot:install-selected', async (event, requestedKeys) => 
     }
 
     const succeeded = new Set(results.filter((item) => item.status === 'installed').map((item) => item.key))
+    if (succeeded.size > 0) {
+      const installedMetadata = selected.filter((item) => succeeded.has(item.key))
+      await markUpdatesResolvedInDb(installedMetadata).catch(() => {})
+    }
     const updatedSnapshot = {
       ...savedScan,
       scannedAt: new Date().toISOString(),
@@ -2395,6 +2596,9 @@ app.whenReady().then(() => {
     app.setAppUserModelId('com.lovemalhotra.updatepilot')
   }
   initSystemInfoStorage(app.getPath('userData'))
+  initLocalCatalogDb(app.getPath('userData')).catch((err) => {
+    debugLog('Local Catalog DB init warning:', err?.message || err)
+  })
   getFullSystemInfo(true).catch((err) => {
     debugLog('Background system info scan error:', err?.message || err)
   })
@@ -2402,6 +2606,8 @@ app.whenReady().then(() => {
   createMainWindow()
   createTray()
   readSettings().then((saved) => {
+    if (saved?.liveCatalog) setLiveCatalogConfig(saved.liveCatalog)
+    syncReadFromLiveCatalog().catch(() => {})
     applyProxySettings(saved.proxy).catch(() => {})
   }).catch(() => {})
   startSchedulerMonitor()

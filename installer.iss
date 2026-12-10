@@ -6,7 +6,7 @@
 ; =====================================================================
 
 #define MyAppName "UpdatePilot"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.5"
 #define MyAppPublisher "Love Malhotra"
 #define MyAppExeName "UpdatePilot.exe"
 #define MyAppAssocName MyAppName + " File"
@@ -28,7 +28,7 @@ DefaultDirName={autopf}\UpdatePilot
 DefaultGroupName=UpdatePilot
 DisableProgramGroupPage=yes
 OutputDir=release
-OutputBaseFilename=UpdatePilot-1.0.0-InnoSetup-x64
+OutputBaseFilename=UpdatePilot-1.0.5-InnoSetup-x64
 SetupIconFile=src\logo.ico
 Compression=lzma2/ultra64
 SolidCompression=yes

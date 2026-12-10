@@ -827,13 +827,19 @@ function markSessionResolved(driverUpdate) {
  * Queries the verified OEM driver catalog against the machine's installed hardware and OEM brand.
  * Matches Intel, Realtek, NVIDIA, AMD, plus HP, Dell, Lenovo, Toshiba / Dynabook, ASUS, Acer.
  */
-async function scanOemDriverDatabase() {
+async function scanOemDriverDatabase(preloaded = null) {
   loadResolvedDrivers()
-  const [installedDevices, missingDevices, systemOemInfo] = await Promise.all([
-    enumerateInstalledDevices(),
-    enumerateMissingDevices(),
-    detectSystemOem()
-  ])
+  const [installedDevices, missingDevices, systemOemInfo] = preloaded
+    ? [
+        preloaded.installedDevices || [],
+        preloaded.missingDevices || [],
+        preloaded.systemOemInfo || '',
+      ]
+    : await Promise.all([
+        enumerateInstalledDevices(),
+        enumerateMissingDevices(),
+        detectSystemOem()
+      ])
 
   const matchedUpdates = []
   const seenCatalogIds = new Set()
@@ -1286,5 +1292,11 @@ module.exports = {
   scanOemDriverDatabase,
   installOemDriver,
   detectSystemOem,
+  enumerateInstalledDevices,
+  enumerateMissingDevices,
+  isAvailableVersionNewer,
+  parseVersionNumbers,
+  markSessionResolved,
+  sessionResolvedKeys,
   OEM_DRIVER_CATALOG,
 }

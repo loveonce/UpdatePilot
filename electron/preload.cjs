@@ -25,7 +25,10 @@ contextBridge.exposeInMainWorld('updatePilot', {
   openRestoreUI: () => ipcRenderer.invoke('update-pilot:open-restore-ui'),
   openBackupFolder: (customPath) => ipcRenderer.invoke('update-pilot:open-backup-folder', customPath),
   selectDirectory: (defaultPath) => ipcRenderer.invoke('update-pilot:select-directory', defaultPath),
-  scanAvailableUpdates: (categories) => ipcRenderer.invoke('update-pilot:scan-available-updates', categories),
+  scanAvailableUpdates: (categories, options) => ipcRenderer.invoke('update-pilot:scan-available-updates', categories, options),
+  getCatalogStats: () => ipcRenderer.invoke('update-pilot:get-catalog-stats'),
+  syncLiveCatalog: () => ipcRenderer.invoke('update-pilot:sync-live-catalog'),
+  clearLearnedCatalog: () => ipcRenderer.invoke('update-pilot:clear-learned-catalog'),
   cancelScan: () => ipcRenderer.invoke('update-pilot:cancel-scan'),
   getSystemSpecs: () => ipcRenderer.invoke('update-pilot:get-system-specs'),
   onSystemSpecsUpdated: (callback) => {

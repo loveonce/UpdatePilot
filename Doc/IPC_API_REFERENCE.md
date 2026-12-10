@@ -59,7 +59,10 @@ flowchart TD
 
 | Channel | Method | Parameters | Returns | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `update-pilot:scan-available-updates` | `invoke` | `categories: ScanCategories` | `Promise<UpgradeScanResult>` | Initiates live scanning across Apps, OS, and Drivers. |
+| `update-pilot:scan-available-updates` | `invoke` | `categories: ScanCategories, options?: { forceGlobalSync?: boolean }` | `Promise<UpgradeScanResult>` | Runs local-first catalog DB scan, falling back to live global servers and auto-learning new entries without duplicates. |
+| `update-pilot:get-catalog-stats` | `invoke` | None | `Promise<CatalogStats>` | Returns total/learned counts, pending upload queue count, live server connection status, and Read/Write permissions. |
+| `update-pilot:sync-live-catalog` | `invoke` | None | `Promise<{ success: boolean; online?: boolean; fetched?: any; stats?: CatalogStats; error?: string }>` | Triggers immediate READ sync and queued WRITE flush against the configured Live Catalog Server. |
+| `update-pilot:clear-learned-catalog` | `invoke` | None | `Promise<CatalogStats>` | Clears dynamically learned catalog entries while keeping curated defaults. |
 | `update-pilot:cancel-scan` | `invoke` | None | `Promise<boolean>` | Cancels any currently executing scan operations. |
 | `update-pilot:install-selected` | `invoke` | `updates: AvailableUpgrade[]` | `Promise<InstallResult>` | Dispatches sequential background installation. |
 | `update-pilot:cancel-install` | `invoke` | None | `Promise<boolean>` | Requests graceful termination of active installers. |

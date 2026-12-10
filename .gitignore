@@ -12,6 +12,7 @@ dist
 dist-ssr
 release
 white-label/output/*.exe
+server/data/
 *.local
 
 # Editor directories and files
